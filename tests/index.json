@@ -1,10 +1,16 @@
 {
- "latest": "test-001.json",
+ "latest": "test-002.json",
  "tests": [
   {
    "file": "test-001.json",
    "id": "test-001",
    "title": "Practice Test 1",
+   "created": "2026-12-06"
+  },
+  {
+   "file": "test-002.json",
+   "id": "test-002",
+   "title": "Practice Test 2",
    "created": "2026-12-06"
   }
  ]

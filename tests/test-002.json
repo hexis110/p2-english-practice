@@ -1,0 +1,418 @@
+{
+ "id": "test-002",
+ "title": "Practice Test 2",
+ "created": "2026-12-06",
+ "minutes": 45,
+ "focus": [
+  "Capital letters and end marks (. ? !) on every sentence",
+  "Prepositions: over vs across, between vs behind, around, into",
+  "Articles a / an",
+  "Vocabulary in context: allow, invented vs discovered",
+  "Similes (as wise as an owl, as quiet as a mouse)",
+  "Fronted clauses with a comma (Before, Although)",
+  "New: comparatives, collective nouns, homophones, although/because",
+  "Comprehension: exact phrase lifting, full why answers, two details, sequencing"
+ ],
+ "sections": [
+  {
+   "id": "A",
+   "title": "Grammar MCQ",
+   "type": "mcq",
+   "inst": "Choose the most suitable answer.",
+   "items": [
+    {
+     "n": 1,
+     "skill": "Irregular past tense (fly → flew)",
+     "q": "Last Sunday, Priya ____ a red kite at East Coast Park with her father.",
+     "o": [
+      "fly",
+      "flied",
+      "flew",
+      "flown"
+     ],
+     "a": 2
+    },
+    {
+     "n": 2,
+     "skill": "Comparatives and superlatives",
+     "q": "Of all the children in the class, Farah is the ____.",
+     "o": [
+      "taller",
+      "tallest",
+      "most tall",
+      "more taller"
+     ],
+     "a": 1
+    },
+    {
+     "n": 3,
+     "skill": "Connectors (although)",
+     "q": "____ it was raining, the boys still played football at the void deck.",
+     "o": [
+      "Because",
+      "Although",
+      "So",
+      "Unless"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Vocabulary MCQ",
+   "type": "mcq",
+   "inst": "Choose the most suitable answer.",
+   "items": [
+    {
+     "n": 4,
+     "skill": "Similes (as … as a …)",
+     "q": "The children tiptoed past the sleeping baby. They were as quiet as a ____.",
+     "o": [
+      "lion",
+      "parrot",
+      "mouse",
+      "monkey"
+     ],
+     "a": 2
+    },
+    {
+     "n": 5,
+     "skill": "Similes (as … as a …)",
+     "q": "Everyone asks Madam Tan for advice because she is as wise as an ____.",
+     "o": [
+      "eagle",
+      "owl",
+      "ant",
+      "ox"
+     ],
+     "a": 1
+    },
+    {
+     "n": 6,
+     "skill": "Collective nouns",
+     "q": "Through the glass, we saw a ____ of fish swimming past the coral.",
+     "o": [
+      "herd",
+      "flock",
+      "school",
+      "pack"
+     ],
+     "a": 2
+    },
+    {
+     "n": 7,
+     "skill": "Homophones (ate / eight)",
+     "q": "Ben was so hungry that he ____ two bowls of noodles at the hawker centre.",
+     "o": [
+      "eight",
+      "ate",
+      "eat",
+      "eaten"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Grammar Cloze",
+   "type": "cloze",
+   "inst": "Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.",
+   "tip": "Tip from your teacher: ask \"Where?\" or \"Which way?\" to choose the word. Between means in the middle of TWO things. Across means to the other side.",
+   "skill": "Prepositions of place & direction",
+   "box": [
+    "across",
+    "around",
+    "behind",
+    "between",
+    "into",
+    "over",
+    "through",
+    "under"
+   ],
+   "text": [
+    "On Saturday, the Lim family had a picnic at the park near their HDB block. To get there, they held hands and walked {8} the road at the zebra crossing. Dad spread out a mat, and Jia Wen sat {9} Mum and her brother Kai.",
+    "After lunch, the children played hide-and-seek. Jia Wen hid {10} a thick tree trunk so that Kai could not see her. Suddenly, a big bird flew {11} their heads and landed on a branch.",
+    "Later, Kai kicked his ball too hard. It bounced down the slope and rolled {12} the pond with a splash! Dad walked all the way {13} the edge of the pond and reached for the ball with a long stick."
+   ],
+   "ans": {
+    "8": "across",
+    "9": "between",
+    "10": "behind",
+    "11": "over",
+    "12": "into",
+    "13": "around"
+   }
+  },
+  {
+   "id": "D",
+   "title": "Vocabulary Cloze",
+   "type": "cloze",
+   "inst": "Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.",
+   "skill": "Vocabulary in context",
+   "box": [
+    "bright",
+    "allow",
+    "forget",
+    "discovered",
+    "clean",
+    "dull",
+    "invented"
+   ],
+   "text": [
+    "Long ago, there were no toothbrushes. People chewed on small twigs to {14} their teeth. Later, a man in England had a clever idea. He {15} the first toothbrush, with a handle made of bone.",
+    "Many years after that, scientists {16} that sugar can make holes in our teeth. Today, some schools {17} pupils to brush their teeth after recess. Brushing well every day keeps our teeth strong and our smiles {18}."
+   ],
+   "ans": {
+    "14": "clean",
+    "15": "invented",
+    "16": "discovered",
+    "17": "allow",
+    "18": "bright"
+   }
+  },
+  {
+   "id": "E",
+   "title": "Word Order",
+   "type": "order",
+   "inst": "Tap the words in the right order to make a sentence or a question. Then check: does it begin with a capital letter and end with a full stop (.), question mark (?) or exclamation mark (!)?",
+   "tip": "Last time all your words were in the right order, but the capital letters and end marks were missing. Type in the box to add them. Check each one before you move on!",
+   "items": [
+    {
+     "n": 19,
+     "skill": "Word order: so … that + capital and full stop",
+     "tiles": [
+      "heavy",
+      "the",
+      "could",
+      "bag",
+      "so",
+      "lift",
+      "was",
+      "Mira",
+      "that",
+      "not",
+      "it"
+     ],
+     "acc": [
+      "The bag was so heavy that Mira could not lift it."
+     ]
+    },
+    {
+     "n": 20,
+     "skill": "Word order: question + question mark",
+     "tiles": [
+      "nearest",
+      "where",
+      "MRT",
+      "is",
+      "station",
+      "the"
+     ],
+     "acc": [
+      "Where is the nearest MRT station?"
+     ]
+    },
+    {
+     "n": 21,
+     "skill": "Word order: exclamation + exclamation mark",
+     "tiles": [
+      "kind",
+      "you",
+      "what",
+      "did",
+      "a",
+      "thing"
+     ],
+     "acc": [
+      "What a kind thing you did!"
+     ]
+    },
+    {
+     "n": 22,
+     "skill": "Word order: located + capital and full stop",
+     "tiles": [
+      "located",
+      "hawker",
+      "the",
+      "MRT",
+      "is",
+      "beside",
+      "centre",
+      "the",
+      "station"
+     ],
+     "acc": [
+      "The hawker centre is located beside the MRT station.",
+      "The MRT station is located beside the hawker centre."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "title": "Sentence Combining",
+   "type": "combine",
+   "inst": "Rewrite these sentences using the word given. Your answer must be in ONE sentence.",
+   "tip": "If your sentence starts with Before or Although, put a comma after the first part. Copy every word carefully, start with a capital letter and end with a full stop.",
+   "items": [
+    {
+     "n": 23,
+     "skill": "Combining: Before (fronted clause + comma)",
+     "q": "Wash your hands. Then you can eat your snack.",
+     "parts": [
+      "Before",
+      0
+     ],
+     "acc": [
+      "Before you eat your snack, wash your hands.",
+      "Before you can eat your snack, wash your hands.",
+      "Before you eat your snack, you must wash your hands.",
+      "Before you can eat your snack, you must wash your hands.",
+      "Before eating your snack, wash your hands."
+     ]
+    },
+    {
+     "n": 24,
+     "skill": "Combining: because",
+     "q": "Sara wore her raincoat. It was raining heavily.",
+     "parts": [
+      0,
+      "because",
+      1
+     ],
+     "acc": [
+      "Sara wore her raincoat because it was raining heavily."
+     ]
+    },
+    {
+     "n": 25,
+     "skill": "Combining: Although (fronted clause + comma)",
+     "q": "Ahmad was very tired. He still finished his homework.",
+     "parts": [
+      "Although",
+      0
+     ],
+     "acc": [
+      "Although Ahmad was very tired, he still finished his homework.",
+      "Although Ahmad was very tired, he finished his homework."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "title": "Editing",
+   "type": "edit",
+   "inst": "Each underlined word has a spelling or grammar mistake. A wrong or missing punctuation mark is shown by a circle. Write the correct word or punctuation mark in the box.",
+   "tip": "Tip from your teacher: sound out each part of the word for spelling. For a or an, say the next word aloud: does it start with a vowel sound?",
+   "text": [
+    "Last Friday, Hui Min's class went on [[26|a]] outing to the zoo. First, they saw three playful [[27|monkey]] swinging from branch to branch.",
+    "Two keepers [[28|was]] feeding the elephants. One keeper [[29|teached]] the class how elephants use their trunks to drink water.",
+    "Hui Min's [[30|favrite]] animal was the white tiger. \"Can we come back again [[31|○]]\" she asked her teacher."
+   ],
+   "ans": {
+    "26": {
+     "a": "an",
+     "skill": "Articles (a / an)"
+    },
+    "27": {
+     "a": "monkeys",
+     "skill": "Plurals"
+    },
+    "28": {
+     "a": "were",
+     "skill": "Subject–verb agreement"
+    },
+    "29": {
+     "a": "taught",
+     "skill": "Irregular past tense"
+    },
+    "30": {
+     "a": "favourite",
+     "skill": "Spelling (sound out)"
+    },
+    "31": {
+     "a": "?",
+     "skill": "Punctuation (question mark)"
+    }
+   }
+  },
+  {
+   "id": "H",
+   "title": "Comprehension",
+   "type": "comp",
+   "inst": "Read the story carefully and answer the questions.",
+   "tip": "Take your time. For \"which words\" questions, copy the exact words. For \"why\" questions, give the whole reason.",
+   "text": [
+    "Every Saturday, Nurul helps her grandmother at her drinks stall in the hawker centre. Grandma makes the best iced Milo in the whole neighbourhood.",
+    "Last Saturday, the stall was very busy. A long queue of customers waited in the hot sun. Nurul's job was to put lids and straws on the cups. She worked as fast as she could, but she forgot to press one lid down tightly. When a boy picked up his cup, the lid popped off and Milo splashed all over his shirt.",
+    "Nurul's cheeks turned **as red as a tomato**. She said sorry to the boy at once. Grandma gave him a fresh cup of Milo and a packet of tissues to wipe his shirt. The boy smiled and said it was all right.",
+    "That night, Nurul promised Grandma that she would always check every lid twice. Grandma patted her head and said, \"Everyone makes mistakes. What matters is that you learn from them.\""
+   ],
+   "items": [
+    {
+     "n": 32,
+     "k": "tick",
+     "skill": "Meaning of a phrase (simile)",
+     "q": "The phrase \"as red as a tomato\" (paragraph 3) tells us that Nurul felt ____.",
+     "o": [
+      "hot from standing in the sun",
+      "embarrassed about her mistake",
+      "angry with the boy"
+     ],
+     "a": 1
+    },
+    {
+     "n": 33,
+     "k": "text",
+     "skill": "Lifting an exact phrase",
+     "q": "Which two words in paragraph 3 tell you that Nurul said sorry immediately?",
+     "exp": "at once (exact two words)",
+     "auto": [
+      "at once"
+     ]
+    },
+    {
+     "n": 34,
+     "k": "text",
+     "skill": "Answering \"why\" in full",
+     "q": "Why did Nurul forget to press one lid down tightly?",
+     "lead": "Nurul forgot to press the lid down tightly because",
+     "exp": "she was working as fast as she could / rushing (because the stall was very busy). Must say she was working fast or rushing."
+    },
+    {
+     "n": 35,
+     "k": "text",
+     "skill": "Cause and effect (full chain)",
+     "q": "What caused the Milo to splash onto the boy's shirt?",
+     "exp": "The lid was not pressed down tightly, so it popped off when he picked up the cup. Must mention the lid popping off (or not being pressed down tightly)."
+    },
+    {
+     "n": 36,
+     "k": "text",
+     "skill": "Finding two details",
+     "q": "What two things did Grandma give the boy?",
+     "exp": "A fresh cup of Milo AND a packet of tissues. Both needed for the mark."
+    },
+    {
+     "n": 37,
+     "k": "seq",
+     "skill": "Sequencing events",
+     "q": "Write 1, 2 and 3 to show the order in which these things happened.",
+     "ev": [
+      "Grandma gave the boy a fresh cup of Milo.",
+      "Nurul promised to check every lid twice.",
+      "The lid popped off the boy's cup."
+     ],
+     "a": [
+      "2",
+      "3",
+      "1"
+     ]
+    }
+   ]
+  }
+ ]
+}
