@@ -6,3 +6,9 @@ A Primary 2 English practice test (40 marks, 45 minutes) that runs in the browse
 - When the test is finished, the parent screen auto-marks the objective items and builds a "marking pack" to paste into an AI, which marks the open-ended answers.
 
 Live: https://hexis110.github.io/p2-english-practice/
+
+## How it works
+
+- `tests/` holds one JSON file per test. `tests/index.json` names the latest test, and the app always loads that one.
+- When a test is finished, the parent screen's **Send results to GitHub** button opens a prefilled issue.
+- A weekly agent (see `AGENT.md`) marks new results, writes them to `results/`, updates `progress.md`, writes the next test, checks it with `tools/validate.py`, and pushes it.

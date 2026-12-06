@@ -1,0 +1,409 @@
+{
+ "id": "test-001",
+ "title": "Practice Test 1",
+ "created": "2026-12-06",
+ "minutes": 45,
+ "focus": [
+  "Prepositions of place and direction",
+  "Similes and precise verbs",
+  "Vocabulary in context (allow/made, discovered/invented)",
+  "Word order with so…that and located in",
+  "Combining with a fronted Before-clause",
+  "Editing: irregular past tense, articles, sound-out spelling",
+  "Comprehension: idioms, exact phrase lifting, full cause answers, sequencing"
+ ],
+ "sections": [
+  {
+   "id": "A",
+   "title": "Grammar MCQ",
+   "type": "mcq",
+   "inst": "Choose the most suitable answer.",
+   "items": [
+    {
+     "n": 1,
+     "skill": "Irregular past tense (shake → shook)",
+     "q": "Yesterday, Ben ____ his head when Mum asked if he wanted more rice.",
+     "o": [
+      "shake",
+      "shakes",
+      "shook",
+      "shaked"
+     ],
+     "a": 2
+    },
+    {
+     "n": 2,
+     "skill": "Possessive pronouns",
+     "q": "These pencils belong to Ken and Ali. They are ____.",
+     "o": [
+      "theirs",
+      "ours",
+      "his",
+      "them"
+     ],
+     "a": 0
+    },
+    {
+     "n": 3,
+     "skill": "Connectors (time)",
+     "q": "Remember to wear your helmet ____ you ride your bicycle.",
+     "o": [
+      "until",
+      "when",
+      "after",
+      "unless"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Vocabulary MCQ",
+   "type": "mcq",
+   "inst": "Choose the most suitable answer.",
+   "items": [
+    {
+     "n": 4,
+     "skill": "Similes (as … as a …)",
+     "q": "Mei Ling is as busy as a ____. She never stops working.",
+     "o": [
+      "bee",
+      "mouse",
+      "owl",
+      "lion"
+     ],
+     "a": 0
+    },
+    {
+     "n": 5,
+     "skill": "Similes (as … as a …)",
+     "q": "Grandpa knows the answer to every question. He is as wise as an ____.",
+     "o": [
+      "eel",
+      "ox",
+      "owl",
+      "eagle"
+     ],
+     "a": 2
+    },
+    {
+     "n": 6,
+     "skill": "Precise verbs (breaking)",
+     "q": "Mum dropped the glass plate and it ____ into many tiny pieces.",
+     "o": [
+      "burst",
+      "exploded",
+      "shattered",
+      "melted"
+     ],
+     "a": 2
+    },
+    {
+     "n": 7,
+     "skill": "Precise verbs (breaking)",
+     "q": "The balloon ____ with a loud POP when it touched the cactus.",
+     "o": [
+      "shattered",
+      "burst",
+      "cracked",
+      "tore"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Grammar Cloze",
+   "type": "cloze",
+   "inst": "Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.",
+   "tip": "Tip from your teacher: ask \"Where?\" or \"Which way?\" to choose the word.",
+   "skill": "Prepositions of place & direction",
+   "box": [
+    "across",
+    "along",
+    "behind",
+    "between",
+    "into",
+    "over",
+    "through",
+    "under"
+   ],
+   "text": [
+    "Sam's puppy, Max, ran out of the gate. Sam chased him {8} the long path beside the river. Max jumped {9} a fallen log and kept running.",
+    "Then Max dashed {10} the road to the other side. Sam waited for the green man before he crossed. On the other side, Max had squeezed {11} two parked cars.",
+    "Sam bent down low and peeped {12} the car. There was Max, hiding {13} a big front wheel and wagging his tail!"
+   ],
+   "ans": {
+    "8": "along",
+    "9": "over",
+    "10": "across",
+    "11": "between",
+    "12": "under",
+    "13": "behind"
+   }
+  },
+  {
+   "id": "D",
+   "title": "Vocabulary Cloze",
+   "type": "cloze",
+   "inst": "Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.",
+   "skill": "Vocabulary in context",
+   "box": [
+    "invented",
+    "collect",
+    "made",
+    "protect",
+    "discovered",
+    "gentle",
+    "allow"
+   ],
+   "text": [
+    "Bees are busy insects. They fly from flower to flower to {14} nectar. They use the nectar to make honey. A long time ago, people {15} that honey is sweet and good to eat.",
+    "Bees live together in a hive. The worker bees {16} the hive from enemies. Beekeepers wear special suits that {17} them to go near the hive safely. They must be {18} when they take out the honey, so that the bees do not get angry."
+   ],
+   "ans": {
+    "14": "collect",
+    "15": "discovered",
+    "16": "protect",
+    "17": "allow",
+    "18": "gentle"
+   }
+  },
+  {
+   "id": "E",
+   "title": "Word Order",
+   "type": "order",
+   "inst": "Tap the words in the right order to make a sentence or a question. Then check: does it begin with a capital letter and end with a full stop (.) or question mark (?)",
+   "tip": "You can type in the box to fix capital letters and add the full stop or question mark.",
+   "items": [
+    {
+     "n": 19,
+     "skill": "Word order: so … that",
+     "tiles": [
+      "so",
+      "fell",
+      "Tom",
+      "that",
+      "tired",
+      "he",
+      "asleep",
+      "was",
+      "quickly"
+     ],
+     "acc": [
+      "Tom was so tired that he fell asleep quickly.",
+      "Tom was so tired that he quickly fell asleep."
+     ]
+    },
+    {
+     "n": 20,
+     "skill": "Word order: located in",
+     "tiles": [
+      "located",
+      "Asia",
+      "is",
+      "in",
+      "Singapore",
+      "Southeast"
+     ],
+     "acc": [
+      "Singapore is located in Southeast Asia."
+     ]
+    },
+    {
+     "n": 21,
+     "skill": "Word order: question",
+     "tiles": [
+      "these",
+      "help",
+      "you",
+      "carry",
+      "books",
+      "can",
+      "me"
+     ],
+     "acc": [
+      "Can you help me carry these books?"
+     ]
+    },
+    {
+     "n": 22,
+     "skill": "Word order: time phrase",
+     "tiles": [
+      "after",
+      "playground",
+      "went",
+      "school",
+      "the",
+      "we",
+      "to"
+     ],
+     "acc": [
+      "We went to the playground after school.",
+      "After school, we went to the playground.",
+      "After school we went to the playground."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "title": "Sentence Combining",
+   "type": "combine",
+   "inst": "Rewrite these sentences using the word given. Your answer must be in ONE sentence.",
+   "items": [
+    {
+     "n": 23,
+     "skill": "Combining: Before (fronted clause + comma)",
+     "q": "You must finish your homework. After that, you can watch TV.",
+     "parts": [
+      "Before",
+      0
+     ],
+     "acc": [
+      "Before you can watch TV, you must finish your homework.",
+      "Before you watch TV, you must finish your homework."
+     ]
+    },
+    {
+     "n": 24,
+     "skill": "Combining: until",
+     "q": "The baby kept crying. Her mother sang her a lullaby.",
+     "parts": [
+      0,
+      "until",
+      1
+     ],
+     "acc": [
+      "The baby kept crying until her mother sang her a lullaby."
+     ]
+    },
+    {
+     "n": 25,
+     "skill": "Combining: so … that",
+     "q": "The soup was very hot. Ali could not drink it.",
+     "parts": [
+      0
+     ],
+     "hint": "Use: so … that",
+     "acc": [
+      "The soup was so hot that Ali could not drink it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "title": "Editing",
+   "type": "edit",
+   "inst": "Each underlined word has a spelling or grammar mistake. A wrong or missing punctuation mark is shown by a circle. Write the correct word or punctuation mark in the box.",
+   "tip": "Tip from your teacher: sound out each part of the word for spelling.",
+   "text": [
+    "Last Saturday, Mei and her grandma went to the wet market. Grandma bought some fish, some vegetables and [[26|a]] onion. Mei [[27|bringed]] a big basket to carry everything.",
+    "At the fish stall, Mei saw a huge fish lying on the ice. \"What a big fish [[28|○]]\" Mei cried.",
+    "On the way home, it started to rain [[29|hevvily]]. Mei and Grandma [[30|was]] wet when they reached home. Grandma made hot soup, and Mei drank it slowly [[31|becos]] it was very hot."
+   ],
+   "ans": {
+    "26": {
+     "a": "an",
+     "skill": "Articles (a / an)"
+    },
+    "27": {
+     "a": "brought",
+     "skill": "Irregular past tense"
+    },
+    "28": {
+     "a": "!",
+     "skill": "Punctuation (exclamation)"
+    },
+    "29": {
+     "a": "heavily",
+     "skill": "Spelling (sound out)"
+    },
+    "30": {
+     "a": "were",
+     "skill": "Subject–verb agreement"
+    },
+    "31": {
+     "a": "because",
+     "skill": "Spelling (sound out)"
+    }
+   }
+  },
+  {
+   "id": "H",
+   "title": "Comprehension",
+   "type": "comp",
+   "inst": "Read the story carefully and answer the questions.",
+   "text": [
+    "Jun Hao was feeling **under the weather** on Monday morning. His nose was runny and his head ached. Mum told him to stay at home and rest.",
+    "In the afternoon, Jun Hao felt bored. He sneaked out of bed to play with his toy robot in the living room. He was so busy playing that he did not notice his little sister's tower of blocks. His foot knocked against it and the blocks crashed to the floor like thunder. His sister burst into tears.",
+    "Mum hurried out of the kitchen. When she saw the mess, she shook her head. She told Jun Hao to say sorry to his sister and help her build the tower again. After that, she sent him straight back to bed. Jun Hao realised that resting was the quickest way to feel better."
+   ],
+   "items": [
+    {
+     "n": 32,
+     "k": "tick",
+     "skill": "Meaning of a phrase (idiom)",
+     "q": "The phrase \"under the weather\" (paragraph 1) tells us that Jun Hao was ____.",
+     "o": [
+      "feeling a little sick",
+      "unhappy because it was raining",
+      "playing outside in the rain"
+     ],
+     "a": 0
+    },
+    {
+     "n": 33,
+     "k": "text",
+     "skill": "Lifting an exact phrase",
+     "q": "Which two-word phrase in paragraph 2 tells you that the blocks made a very loud sound?",
+     "exp": "like thunder (exact two words)",
+     "auto": [
+      "like thunder"
+     ]
+    },
+    {
+     "n": 34,
+     "k": "text",
+     "skill": "Answering \"why\" in full",
+     "q": "Why did Jun Hao not notice the tower of blocks?",
+     "lead": "Jun Hao did not notice the tower because",
+     "exp": "he was so busy playing (with his toy robot)."
+    },
+    {
+     "n": 35,
+     "k": "text",
+     "skill": "Cause and effect (full chain)",
+     "q": "What caused the tower of blocks to fall?",
+     "exp": "Jun Hao's foot knocked against the tower (while he was playing). Must say his foot knocked against it."
+    },
+    {
+     "n": 36,
+     "k": "text",
+     "skill": "Finding two details",
+     "q": "What two things did Mum tell Jun Hao to do for his sister?",
+     "exp": "Say sorry to his sister AND help her build the tower again. Both needed for the mark. (\"Go back to bed\" is not for his sister.)"
+    },
+    {
+     "n": 37,
+     "k": "seq",
+     "skill": "Sequencing events",
+     "q": "Write 1, 2 and 3 to show the order in which these things happened.",
+     "ev": [
+      "Jun Hao's sister burst into tears.",
+      "Jun Hao got out of bed to play with his robot.",
+      "Mum sent Jun Hao back to bed."
+     ],
+     "a": [
+      "2",
+      "1",
+      "3"
+     ]
+    }
+   ]
+  }
+ ]
+}

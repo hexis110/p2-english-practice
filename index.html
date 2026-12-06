@@ -84,143 +84,110 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 <script>
 {
-const KEY='p2-eng-practice-1';
-const S=[
-{id:'A',title:'Grammar MCQ',marks:3,type:'mcq',inst:'Choose the most suitable answer.',items:[
- {n:1,skill:'Irregular past tense (shake → shook)',q:'Yesterday, Ben ____ his head when Mum asked if he wanted more rice.',o:['shake','shakes','shook','shaked'],a:2},
- {n:2,skill:'Possessive pronouns',q:'These pencils belong to Ken and Ali. They are ____.',o:['theirs','ours','his','them'],a:0},
- {n:3,skill:'Connectors (time)',q:'Remember to wear your helmet ____ you ride your bicycle.',o:['until','when','after','unless'],a:1}]},
-{id:'B',title:'Vocabulary MCQ',marks:4,type:'mcq',inst:'Choose the most suitable answer.',items:[
- {n:4,skill:'Similes (as … as a …)',q:'Mei Ling is as busy as a ____. She never stops working.',o:['bee','mouse','owl','lion'],a:0},
- {n:5,skill:'Similes (as … as a …)',q:'Grandpa knows the answer to every question. He is as wise as an ____.',o:['eel','ox','owl','eagle'],a:2},
- {n:6,skill:'Precise verbs (breaking)',q:'Mum dropped the glass plate and it ____ into many tiny pieces.',o:['burst','exploded','shattered','melted'],a:2},
- {n:7,skill:'Precise verbs (breaking)',q:'The balloon ____ with a loud POP when it touched the cactus.',o:['shattered','burst','cracked','tore'],a:1}]},
-{id:'C',title:'Grammar Cloze',marks:6,type:'cloze',pre:'c',inst:'Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.',tip:'Tip from your teacher: ask "Where?" or "Which way?" to choose the word.',skill:'Prepositions of place & direction',
- box:['across','along','behind','between','into','over','through','under'],
- text:['Sam\'s puppy, Max, ran out of the gate. Sam chased him {8} the long path beside the river. Max jumped {9} a fallen log and kept running.','Then Max dashed {10} the road to the other side. Sam waited for the green man before he crossed. On the other side, Max had squeezed {11} two parked cars.','Sam bent down low and peeped {12} the car. There was Max, hiding {13} a big front wheel and wagging his tail!'],
- ans:{8:'along',9:'over',10:'across',11:'between',12:'under',13:'behind'}},
-{id:'D',title:'Vocabulary Cloze',marks:5,type:'cloze',pre:'d',inst:'Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.',skill:'Vocabulary in context',
- box:['invented','collect','made','protect','discovered','gentle','allow'],
- text:['Bees are busy insects. They fly from flower to flower to {14} nectar. They use the nectar to make honey. A long time ago, people {15} that honey is sweet and good to eat.','Bees live together in a hive. The worker bees {16} the hive from enemies. Beekeepers wear special suits that {17} them to go near the hive safely. They must be {18} when they take out the honey, so that the bees do not get angry.'],
- ans:{14:'collect',15:'discovered',16:'protect',17:'allow',18:'gentle'}},
-{id:'E',title:'Word Order',marks:4,type:'order',inst:'Tap the words in the right order to make a sentence or a question. Then check: does it begin with a capital letter and end with a full stop (.) or question mark (?)',tip:'You can type in the box to fix capital letters and add the full stop or question mark.',items:[
- {n:19,skill:'Word order: so … that',tiles:['so','fell','Tom','that','tired','he','asleep','was','quickly'],acc:['Tom was so tired that he fell asleep quickly.','Tom was so tired that he quickly fell asleep.']},
- {n:20,skill:'Word order: located in',tiles:['located','Asia','is','in','Singapore','Southeast'],acc:['Singapore is located in Southeast Asia.']},
- {n:21,skill:'Word order: question',tiles:['these','help','you','carry','books','can','me'],acc:['Can you help me carry these books?']},
- {n:22,skill:'Word order: time phrase',tiles:['after','playground','went','school','the','we','to'],acc:['We went to the playground after school.','After school, we went to the playground.','After school we went to the playground.']}]},
-{id:'F',title:'Sentence Combining',marks:6,type:'combine',inst:'Rewrite these sentences using the word given. Your answer must be in ONE sentence.',items:[
- {n:23,skill:'Combining: Before (fronted clause + comma)',q:'You must finish your homework. After that, you can watch TV.',parts:['Before',0],acc:['Before you can watch TV, you must finish your homework.','Before you watch TV, you must finish your homework.']},
- {n:24,skill:'Combining: until',q:'The baby kept crying. Her mother sang her a lullaby.',parts:[0,'until',1],acc:['The baby kept crying until her mother sang her a lullaby.']},
- {n:25,skill:'Combining: so … that',q:'The soup was very hot. Ali could not drink it.',parts:[0],hint:'Use: so … that',acc:['The soup was so hot that Ali could not drink it.']}]},
-{id:'G',title:'Editing',marks:6,type:'edit',inst:'Each underlined word has a spelling or grammar mistake. A wrong or missing punctuation mark is shown by a circle. Write the correct word or punctuation mark in the box.',tip:'Tip from your teacher: sound out each part of the word for spelling.',
- text:['Last Saturday, Mei and her grandma went to the wet market. Grandma bought some fish, some vegetables and [[26|a]] onion. Mei [[27|bringed]] a big basket to carry everything.','At the fish stall, Mei saw a huge fish lying on the ice. "What a big fish [[28|○]]" Mei cried.','On the way home, it started to rain [[29|hevvily]]. Mei and Grandma [[30|was]] wet when they reached home. Grandma made hot soup, and Mei drank it slowly [[31|becos]] it was very hot.'],
- ans:{26:['an','Articles (a / an)'],27:['brought','Irregular past tense'],28:['!','Punctuation (exclamation)'],29:['heavily','Spelling (sound out)'],30:['were','Subject–verb agreement'],31:['because','Spelling (sound out)']}},
-{id:'H',title:'Comprehension',marks:6,type:'comp',inst:'Read the story carefully and answer the questions.',
- text:['Jun Hao was feeling <b>under the weather</b> on Monday morning. His nose was runny and his head ached. Mum told him to stay at home and rest.','In the afternoon, Jun Hao felt bored. He sneaked out of bed to play with his toy robot in the living room. He was so busy playing that he did not notice his little sister\'s tower of blocks. His foot knocked against it and the blocks crashed to the floor like thunder. His sister burst into tears.','Mum hurried out of the kitchen. When she saw the mess, she shook her head. She told Jun Hao to say sorry to his sister and help her build the tower again. After that, she sent him straight back to bed. Jun Hao realised that resting was the quickest way to feel better.'],
- items:[
- {n:32,k:'tick',skill:'Meaning of a phrase (idiom)',q:'The phrase "under the weather" (paragraph 1) tells us that Jun Hao was ____.',o:['feeling a little sick','unhappy because it was raining','playing outside in the rain'],a:0},
- {n:33,k:'text',skill:'Lifting an exact phrase',q:'Which two-word phrase in paragraph 2 tells you that the blocks made a very loud sound?',exp:'like thunder (exact two words)'},
- {n:34,k:'text',skill:'Answering "why" in full',q:'Why did Jun Hao not notice the tower of blocks?',lead:'Jun Hao did not notice the tower because',exp:'he was so busy playing (with his toy robot).'},
- {n:35,k:'text',skill:'Cause and effect (full chain)',q:'What caused the tower of blocks to fall?',exp:'Jun Hao\'s foot knocked against the tower (while he was playing). Must say his foot knocked against it.'},
- {n:36,k:'text',skill:'Finding two details',q:'What two things did Mum tell Jun Hao to do for his sister?',exp:'Say sorry to his sister AND help her build the tower again. Both needed for the mark. ("Go back to bed" is not for his sister.)'},
- {n:37,k:'seq',skill:'Sequencing events',q:'Write 1, 2 and 3 to show the order in which these things happened.',ev:['Jun Hao\'s sister burst into tears.','Jun Hao got out of bed to play with his robot.','Mum sent Jun Hao back to bed.'],a:['2','1','3']}]}
-];
-
+const REPO='hexis110/p2-english-practice';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
-let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!st)st={name:'',cur:-1,ans:{},t:{},start:0,end:0};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const app=document.getElementById('app'),top=document.getElementById('top');
-let enter=Date.now();
-const tick=()=>{if(st.cur<0||!st.start)return;const m=Math.floor(((st.end||Date.now())-st.start)/60000);document.getElementById('clock').textContent=m+' of 45 min';};
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const K=n=>'n'+n;
+const app=document.getElementById('app'),topEl=document.getElementById('top');
+let T,S,KEY,st,enter=Date.now();
+const fresh=()=>({name:'',cur:-1,ans:{},t:{},start:0,end:0});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));if(st.name)localStorage.setItem('p2eng-name',st.name)}catch(e){}};
+const marksOf=s=>s.type==='combine'?s.items.length*2:(s.items?s.items.length:Object.keys(s.ans).length);
+const total=()=>S.reduce((a,s)=>a+marksOf(s),0);
+const mins=ms=>Math.max(0,Math.round((ms||0)/60000));
+const tick=()=>{if(!st||st.cur<0||!st.start)return;document.getElementById('clock').textContent=Math.floor(((st.end||Date.now())-st.start)/60000)+' of '+(T.minutes||45)+' min'};
 setInterval(tick,15000);
 
 const opt=(k,i,txt)=>`<button class="opt" data-k="${k}" data-v="${i}" aria-pressed="${st.ans[k]===String(i)}">(${i+1}) ${esc(txt)}</button>`;
-function secMCQ(s){return s.items.map(it=>`<div class="q"><span class="qn">${it.n}.</span>${esc(it.q)}<div class="opts">${it.o.map((o,i)=>opt('q'+it.n,i,o)).join('')}</div></div>`).join('')}
+const inp=(k,lbl,cls='')=>`<input type="text" class="${cls}" data-k="${k}" value="${esc(st.ans[k])}" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="${lbl}">`;
+const ta=(k,lbl)=>`<textarea data-k="${k}" rows="2" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="${lbl}">${esc(st.ans[k])}</textarea>`;
+function secMCQ(s){return s.items.map(it=>`<div class="q"><span class="qn">${it.n}.</span>${esc(it.q)}<div class="opts">${it.o.map((o,i)=>opt(K(it.n),i,o)).join('')}</div></div>`).join('')}
 function secCloze(s){
- const used=Object.keys(s.ans).map(n=>st.ans[s.pre+n]).filter(Boolean);
- const box=`<div class="box">${s.box.map(w=>used.includes(w)?`<s>${w}</s>`:`<span>${w}</span>`).join('')}</div>`;
- const t=s.text.map(p=>'<p>'+esc(p).replace(/\{(\d+)\}/g,(m,n)=>{const k=s.pre+n;return `(${n}) <select data-k="${k}" aria-label="Blank ${n}"><option value="">choose</option>${s.box.map(w=>`<option${st.ans[k]===w?' selected':''}>${w}</option>`).join('')}</select>`})+'</p>').join('');
- return box+`<div class="passage">${t}</div>`}
-function usedTiles(it){const words=norm(st.ans['o'+it.n]).toLowerCase().replace(/[.?!,]/g,'').split(' ');const left=[...words];return it.tiles.map(w=>{const i=left.indexOf(w.toLowerCase());if(i>-1){left.splice(i,1);return true}return false})}
-function secOrder(s){return s.items.map(it=>{const u=usedTiles(it);return `<div class="q"><span class="qn">${it.n}.</span><div class="tiles">${it.tiles.map((w,i)=>`<button class="tile${u[i]?' used':''}" data-tile="${it.n}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><textarea data-k="o${it.n}" rows="2" aria-label="Sentence ${it.n}" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(st.ans['o'+it.n])}</textarea><button class="small" data-clear="${it.n}">Clear and start again</button></div>`}).join('')}
-function secComb(s){return s.items.map(it=>`<div class="q"><span class="qn">${it.n}.</span>${esc(it.q)}${it.hint?`<div class="tip">${esc(it.hint)}</div>`:''}<div class="line">${it.parts.map(p=>typeof p==='string'?`<b>${p}</b>`:`<input type="text" data-k="f${it.n}_${p}" value="${esc(st.ans['f'+it.n+'_'+p])}" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Answer ${it.n}">`).join('')}</div></div>`).join('')}
-function secEdit(s){return `<div class="passage">${s.text.map(p=>'<p>'+esc(p).replace(/\[\[(\d+)\|([^\]]+)\]\]/g,(m,n,w)=>{const k='e'+n,v=esc(st.ans[k]);return w==='○'?`<span class="ed">(${n}) <span class="circ"></span><input class="p" type="text" data-k="${k}" value="${v}" maxlength="2" aria-label="Punctuation ${n}"></span>`:`<span class="ed">(${n}) <u>${w}</u><input type="text" data-k="${k}" value="${v}" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Correction ${n}"></span>`})+'</p>').join('')}</div>`}
-function secComp(s){return `<div class="inst passage" style="line-height:1.8">${s.text.map(p=>`<p>${p}</p>`).join('')}</div>`+s.items.map(it=>{const k='h'+it.n;let body='';
+ const used=Object.keys(s.ans).map(n=>st.ans[K(n)]).filter(Boolean);
+ const box=`<div class="box">${s.box.map(w=>used.includes(w)?`<s>${esc(w)}</s>`:`<span>${esc(w)}</span>`).join('')}</div>`;
+ return box+`<div class="passage">${s.text.map(p=>'<p>'+esc(p).replace(/\{(\d+)\}/g,(m,n)=>`(${n}) <select data-k="${K(n)}" aria-label="Blank ${n}"><option value="">choose</option>${s.box.map(w=>`<option${st.ans[K(n)]===w?' selected':''}>${esc(w)}</option>`).join('')}</select>`)+'</p>').join('')}</div>`}
+function usedTiles(it){const left=norm(st.ans[K(it.n)]).toLowerCase().replace(/[.?!,]/g,'').split(' ');return it.tiles.map(w=>{const i=left.indexOf(w.toLowerCase());if(i>-1){left.splice(i,1);return true}return false})}
+function secOrder(s){return s.items.map(it=>{const u=usedTiles(it);return `<div class="q"><span class="qn">${it.n}.</span><div class="tiles">${it.tiles.map((w,i)=>`<button class="tile${u[i]?' used':''}" data-tile="${it.n}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>${ta(K(it.n),'Sentence '+it.n)}<button class="small" data-clear="${it.n}">Clear and start again</button></div>`}).join('')}
+function secComb(s){return s.items.map(it=>`<div class="q"><span class="qn">${it.n}.</span>${esc(it.q)}${it.hint?`<div class="tip">${esc(it.hint)}</div>`:''}<div class="line">${it.parts.map(p=>typeof p==='string'?`<b>${esc(p)}</b>`:inp(K(it.n)+'_'+p,'Answer '+it.n)).join('')}</div></div>`).join('')}
+function secEdit(s){return `<div class="passage">${s.text.map(p=>'<p>'+esc(p).replace(/\[\[(\d+)\|([^\]]+)\]\]/g,(m,n,w)=>w==='○'?`<span class="ed">(${n}) <span class="circ"></span>${inp(K(n),'Punctuation '+n,'p')}</span>`:`<span class="ed">(${n}) <u>${w}</u>${inp(K(n),'Correction '+n)}</span>`)+'</p>').join('')}</div>`}
+function secComp(s){return `<div class="inst passage" style="line-height:1.8">${s.text.map(p=>`<p>${md(p)}</p>`).join('')}</div>`+s.items.map(it=>{const k=K(it.n);let body='';
  if(it.k==='tick')body=`<div class="opts">${it.o.map((o,i)=>opt(k,i,o)).join('')}</div>`;
- else if(it.k==='text')body=(it.lead?`<div style="margin-top:8px"><b>${esc(it.lead)}</b></div>`:'')+`<textarea data-k="${k}" rows="2" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Answer ${it.n}">${esc(st.ans[k])}</textarea>`;
- else body=it.ev.map((e,i)=>`<div class="seq"><select data-k="${k}_${i}" aria-label="Order of event ${i+1}"><option value="">?</option>${['1','2','3'].map(v=>`<option${st.ans[k+'_'+i]===v?' selected':''}>${v}</option>`).join('')}</select><span>${esc(e)}</span></div>`).join('');
+ else if(it.k==='text')body=(it.lead?`<div style="margin-top:8px"><b>${esc(it.lead)}</b></div>`:'')+ta(k,'Answer '+it.n);
+ else body=it.ev.map((e,i)=>`<div class="seq"><select data-k="${k}_${i}" aria-label="Order of event ${i+1}"><option value="">?</option>${it.ev.map((x,j)=>String(j+1)).map(v=>`<option${st.ans[k+'_'+i]===v?' selected':''}>${v}</option>`).join('')}</select><span>${esc(e)}</span></div>`).join('');
  return `<div class="q"><span class="qn">${it.n}.</span>${esc(it.q)} <span class="tip">(1 mark)</span>${body}</div>`}).join('')}
 const R={mcq:secMCQ,cloze:secCloze,order:secOrder,combine:secComb,edit:secEdit,comp:secComp};
 
 function blanks(s){let c=0;const e=k=>{if(!norm(st.ans[k]))c++};
- if(s.items)s.items.forEach(it=>{if(s.type==='combine')it.parts.filter(p=>typeof p!=='string').forEach(p=>e('f'+it.n+'_'+p));else if(s.type==='order')e('o'+it.n);else if(it.k==='seq')it.ev.forEach((x,i)=>e('h'+it.n+'_'+i));else e((s.type==='comp'?'h':'q')+it.n)});
- else Object.keys(s.ans).forEach(n=>e((s.pre||'e')+n));return c}
+ if(s.items)s.items.forEach(it=>{if(s.type==='combine')it.parts.filter(p=>typeof p!=='string').forEach(p=>e(K(it.n)+'_'+p));else if(it.k==='seq')it.ev.forEach((x,i)=>e(K(it.n)+'_'+i));else e(K(it.n))});
+ else Object.keys(s.ans).forEach(n=>e(K(n)));return c}
 
-function view(){
- top.hidden=st.cur<0;document.getElementById('prog').style.width=Math.max(0,Math.min(st.cur,S.length))/S.length*100+'%';tick();
- if(st.cur<0){app.innerHTML=`<div class="hero"><div><h1 style="font-size:clamp(32px,6vw,46px)">Primary 2 English<br>Practice Test</h1><p>Hi there! This test has <b>8 short sections</b> and <b>40 marks</b>. Take your time and read every question carefully. You have about <b>45 minutes</b>.</p><label>Your name<br><input type="text" id="nm" value="${esc(st.name)}" placeholder="Type your name" style="width:100%"></label><div class="nav"><span></span><button class="btn sun" data-act="begin">${st.start?'Carry on':'Start the test'}</button></div></div>${pic()}</div>`;return}
- if(st.cur>=S.length){done();return}
- const s=S[st.cur];
- app.innerHTML=`<h2>Section ${s.id}: ${s.title} <span class="tip">(${s.marks} marks)</span></h2><div class="inst">${esc(s.inst)}${s.tip?`<div class="tip">${esc(s.tip)}</div>`:''}</div>${R[s.type](s)}<div id="warn"></div><div class="nav"><button class="btn ghost" data-act="back">${st.cur?'← Back':'← Start page'}</button><button class="btn" data-act="next">${st.cur===S.length-1?'Finish ✓':'Next →'}</button></div>`;
-}
 function pic(){return `<svg viewBox="0 0 200 220" aria-hidden="true"><rect x="28" y="18" width="140" height="185" rx="10" fill="var(--soft)" stroke="var(--blue)" stroke-width="4"/><rect x="70" y="8" width="56" height="22" rx="6" fill="var(--sun)"/>${[60,88,116,144].map(y=>`<circle cx="52" cy="${y}" r="7" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M68 ${y}h78" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>`).join('')}<path d="M46 60l5 5 9-11M46 88l5 5 9-11" stroke="var(--coral)" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="rotate(35 150 160)"><rect x="140" y="110" width="20" height="80" rx="3" fill="var(--sun)"/><path d="M140 190h20l-10 18z" fill="#f3d6b0"/><path d="M147 202h6l-3 6z" fill="var(--ink)"/><rect x="140" y="104" width="20" height="10" fill="var(--coral)"/></g></svg>`}
 
+function view(){
+ topEl.hidden=st.cur<0;document.getElementById('prog').style.width=Math.max(0,Math.min(st.cur,S.length))/S.length*100+'%';tick();
+ if(st.cur<0){app.innerHTML=`<div class="hero"><div><h1 style="font-size:clamp(32px,6vw,46px)">Primary 2 English<br>${esc(T.title)}</h1><p>Hi there! This test has <b>${S.length} short sections</b> and <b>${total()} marks</b>. Take your time and read every question carefully. You have about <b>${T.minutes||45} minutes</b>.</p><label>Your name<br><input type="text" id="nm" value="${esc(st.name)}" placeholder="Type your name" style="width:100%"></label><div class="nav"><span></span><button class="btn sun" data-act="begin">${st.start?'Carry on':'Start the test'}</button></div></div>${pic()}</div>`;return}
+ if(st.cur>=S.length){done();return}
+ const s=S[st.cur];
+ app.innerHTML=`<h2>Section ${esc(s.id)}: ${esc(s.title)} <span class="tip">(${marksOf(s)} marks)</span></h2><div class="inst">${esc(s.inst)}${s.tip?`<div class="tip">${esc(s.tip)}</div>`:''}</div>${R[s.type](s)}<div id="warn"></div><div class="nav"><button class="btn ghost" data-act="back">${st.cur?'← Back':'← Start page'}</button><button class="btn" data-act="next">${st.cur===S.length-1?'Finish ✓':'Next →'}</button></div>`;
+}
 function move(d){const now=Date.now();if(st.cur>=0&&st.cur<S.length)st.t[st.cur]=(st.t[st.cur]||0)+(now-enter);enter=now;st.cur+=d;if(st.cur>=S.length&&!st.end)st.end=now;save();view();scrollTo(0,0)}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.act==='begin'){const nm=document.getElementById('nm');st.name=norm(nm.value)||'Student';if(!st.start)st.start=Date.now();enter=Date.now();st.cur=st.cur<0?0:st.cur;if(st.cur<0)st.cur=0;save();view();return}
+ if(b.dataset.act==='begin'){st.name=norm(document.getElementById('nm').value);if(!st.start)st.start=Date.now();enter=Date.now();st.cur=0;save();view();return}
  if(b.dataset.act==='next'){const n=blanks(S[st.cur]);if(n&&!b.dataset.ok){b.dataset.ok=1;document.getElementById('warn').innerHTML=`<p class="warn">You have ${n} blank${n>1?'s':''} left. Have another look! Tap the button again if you want to move on.</p>`;return}move(1);return}
  if(b.dataset.act==='back'){move(-1);return}
  if(b.classList.contains('opt')){st.ans[b.dataset.k]=b.dataset.v;save();b.parentNode.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
- if(b.dataset.tile){const n=b.dataset.tile,k='o'+n,ta=app.querySelector(`[data-k="${k}"]`);ta.value=norm(ta.value+' '+b.dataset.w);st.ans[k]=ta.value;save();refreshTiles(n);return}
- if(b.dataset.clear){const k='o'+b.dataset.clear;st.ans[k]='';app.querySelector(`[data-k="${k}"]`).value='';save();refreshTiles(b.dataset.clear);return}
+ if(b.dataset.tile){const k=K(b.dataset.tile),t=app.querySelector(`[data-k="${k}"]`);t.value=norm(t.value+' '+b.dataset.w);st.ans[k]=t.value;save();refreshTiles(b.dataset.tile);return}
+ if(b.dataset.clear){const k=K(b.dataset.clear);st.ans[k]='';app.querySelector(`[data-k="${k}"]`).value='';save();refreshTiles(b.dataset.clear);return}
  if(b.dataset.act==='parent'){document.getElementById('parent').hidden=false;b.hidden=true;return}
- if(b.dataset.act==='copy'||b.dataset.act==='copyjson'){const txt=b.dataset.act==='copy'?pack():JSON.stringify(rows(),null,1);const ta=document.getElementById('pack');ta.value=txt;const ok=()=>{b.textContent='Copied ✓'};navigator.clipboard?.writeText(txt).then(ok,()=>{ta.select();b.textContent='Select all and copy from the box'}) ?? (ta.select());return}
+ if(b.dataset.act==='copy'){const txt=pack(),t=document.getElementById('pack');t.value=txt;const p=navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject();p.then(()=>{b.textContent='Copied ✓'},()=>{t.select();b.textContent='Select all and copy from the box'});return}
  if(b.dataset.act==='review'){st.cur=S.length-1;st.end=0;enter=Date.now();save();view();return}
- if(b.dataset.act==='reset'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to erase all answers';return}try{localStorage.removeItem(KEY)}catch(e){}st={name:'',cur:-1,ans:{},t:{},start:0,end:0};view();return}
+ if(b.dataset.act==='reset'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to erase all answers';return}st=fresh();try{localStorage.removeItem(KEY)}catch(e){}view();return}
 });
-function refreshTiles(n){const s=S.find(x=>x.type==='order'),it=s.items.find(i=>i.n==n),u=usedTiles(it);app.querySelectorAll(`[data-tile="${n}"]`).forEach((t,i)=>t.classList.toggle('used',u[i]))}
-document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k)return;st.ans[k]=e.target.value;save();if(k[0]==='o'&&/^o\d+$/.test(k))refreshTiles(k.slice(1));if(e.target.tagName==='SELECT'&&S[st.cur]?.type==='cloze')view()});
+function refreshTiles(n){for(const s of S)if(s.type==='order'){const it=s.items.find(i=>String(i.n)===String(n));if(!it)continue;const u=usedTiles(it);app.querySelectorAll(`[data-tile="${n}"]`).forEach((t,i)=>t.classList.toggle('used',u[i]))}}
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k)return;st.ans[k]=e.target.value;save();if(e.target.tagName==='TEXTAREA'&&/^n\d+$/.test(k))refreshTiles(k.slice(1));if(e.target.tagName==='SELECT'&&S[st.cur]?.type==='cloze')view()});
 
 function rows(){const out=[];S.forEach(s=>{
- const push=(n,skill,q,given,exp,marks,auto)=>out.push({section:s.id+' '+s.title,n,skill,question:q,answer:given||'(blank)',expected:exp,marks,auto});
- if(s.type==='mcq')s.items.forEach(it=>{const v=st.ans['q'+it.n];push(it.n,it.skill,it.q+'  Options: '+it.o.map((o,i)=>`(${i+1}) ${o}`).join(' '),v!=null?`(${+v+1}) ${it.o[v]}`:'',`(${it.a+1}) ${it.o[it.a]}`,1,v==null?false:+v===it.a)});
- if(s.type==='cloze')Object.entries(s.ans).forEach(([n,a])=>{const v=st.ans[s.pre+n];push(+n,s.skill,'Blank ('+n+') in the passage',v,a,1,v===a)});
- if(s.type==='order')s.items.forEach(it=>{const v=norm(st.ans['o'+it.n]);push(it.n,it.skill,'Words: '+it.tiles.join(' | '),v,it.acc.join('  OR  '),1,it.acc.includes(v)?true:null)});
- if(s.type==='combine')s.items.forEach(it=>{const v=norm(it.parts.map(p=>typeof p==='string'?p:(st.ans['f'+it.n+'_'+p]||'')).join(' '));push(it.n,it.skill,it.q+'  Given words: '+it.parts.map(p=>typeof p==='string'?p:'____').join(' ')+(it.hint?'  ('+it.hint+')':''),v,it.acc.join('  OR  '),2,it.acc.includes(v)?true:null)});
- if(s.type==='edit')Object.entries(s.ans).forEach(([n,[a,sk]])=>{const v=norm(st.ans['e'+n]);const w=s.text.join(' ').match(new RegExp('\\[\\['+n+'\\|([^\\]]+)'))[1];push(+n,sk,'Correct the '+(w==='○'?'missing punctuation (circle)':'underlined word "'+w+'"'),v,a,1,v.toLowerCase()===a)});
- if(s.type==='comp')s.items.forEach(it=>{const k='h'+it.n;
-  if(it.k==='tick'){const v=st.ans[k];push(it.n,it.skill,it.q+'  Options: '+it.o.join(' / '),v!=null?it.o[v]:'',it.o[it.a],1,v==null?false:+v===it.a)}
-  else if(it.k==='seq'){const v=it.ev.map((x,i)=>st.ans[k+'_'+i]||'?');push(it.n,it.skill,it.q+'  Events: '+it.ev.map((x,i)=>`[${i+1}] ${x}`).join(' '),it.ev.map((x,i)=>`[${i+1}]=${v[i]}`).join(', '),it.ev.map((x,i)=>`[${i+1}]=${it.a[i]}`).join(', '),1,v.join()===it.a.join())}
-  else{const v=norm(st.ans[k]);push(it.n,it.skill,it.q+(it.lead?'  Answer starts: "'+it.lead+' …"':''),v,it.exp,1,it.n===33&&v.toLowerCase().replace(/[^a-z ]/g,'').trim()==='like thunder'?true:null)}})});return out}
-const mins=ms=>Math.round((ms||0)/60000);
-function pack(){const r=rows(),auto=r.filter(x=>x.auto!==null),got=auto.reduce((a,x)=>a+(x.auto?x.marks:0),0),pend=r.filter(x=>x.auto===null).reduce((a,x)=>a+x.marks,0);
- const L=[];L.push('=== P2 ENGLISH PRACTICE TEST: ANSWERS FOR AI MARKING ===',`Student: ${st.name} (Primary 2, Singapore, age 8)`,`Taken: ${new Date(st.start||Date.now()).toLocaleString('en-SG')}  |  Time used: ${mins((st.end||Date.now())-st.start)} min (45 min allowed)`,'Time per section: '+S.map((s,i)=>`${s.id} ${mins(st.t[i])}m`).join(', '),`Auto-marked: ${got} / ${40-pend} marks. ${pend} marks still need your judgement (marked NEEDS MARKING).`,'',
- 'INSTRUCTIONS FOR THE AI MARKER',
- '1. Check every auto-mark, and mark each item labelled NEEDS MARKING against the expected answer.',
- '2. Rules (Singapore P2 / tuition-centre style): Word order (1 mark) needs every word in the right order, a capital letter at the start and the correct end mark. Sentence combining (2 marks): 1 mark for correct structure using the given word, 1 mark for a complete, accurate sentence (capital letter, comma after a fronted "Before …" clause, full stop, no missing or changed words). Comprehension: the answer must be complete and match the passage; a lifted phrase must be exact; reasonable small spelling slips can be accepted unless the word is copied from the passage.',
- '3. Give: total out of 40; a section table (A–H); and, if results are given below, a comparison with her last tuition test.',
- '4. Name the error patterns you see, the 3 top priorities to work on, and 2–3 short, fun 10-minute home activities for a parent per priority.',
- '5. End with 2–3 warm, encouraging sentences a parent can read aloud to the child.',
- '','BACKGROUND: LAST TUITION TEST',norm(st.ans.last)||'(Not provided. Skip the comparison.)','This practice test was written to re-test those weak spots: prepositions of place and direction, similes and precise verbs, vocabulary in context (allow vs made, invented vs discovered), word order with "so … that" and "located in", combining with a fronted "Before" clause, irregular past tense, articles, sound-out spelling, idioms, exact phrase lifting, full cause answers and sequencing.','');
- S.forEach(s=>{L.push(`--- SECTION ${s.id}: ${s.title.toUpperCase()} (${s.marks} marks) ---`);if(s.text)L.push('Passage: '+s.text.join(' ').replace(/<\/?b>/g,'*').replace(/\{(\d+)\}/g,'($1)____').replace(/\[\[(\d+)\|([^\]]+)\]\]/g,'($1)[$2]'));if(s.box)L.push('Word box: '+s.box.join(', '));
-  r.filter(x=>x.section.startsWith(s.id+' ')).forEach(x=>L.push(`[${s.id}${x.n}] ${x.skill} · ${x.marks} mark${x.marks>1?'s':''}`,`  Question: ${x.question}`,`  Answer given: ${x.answer}`,`  Expected: ${x.expected}`,`  Auto-mark: ${x.auto===null?'NEEDS MARKING':x.auto?'correct':'wrong'}`));L.push('')});
+ const push=(n,skill,q,given,exp,marks,auto)=>out.push({sec:s.id,section:s.id+' '+s.title,n:+n,skill,question:q,answer:given||'(blank)',expected:exp,marks,auto});
+ if(s.type==='mcq')s.items.forEach(it=>{const v=st.ans[K(it.n)];push(it.n,it.skill,it.q+'  Options: '+it.o.map((o,i)=>`(${i+1}) ${o}`).join(' '),v!=null&&v!==''?`(${+v+1}) ${it.o[v]}`:'',`(${it.a+1}) ${it.o[it.a]}`,1,v==null?false:+v===it.a)});
+ if(s.type==='cloze')Object.entries(s.ans).forEach(([n,a])=>{const v=st.ans[K(n)];push(n,s.skill,'Blank ('+n+') in the passage',v,a,1,v===a)});
+ if(s.type==='order')s.items.forEach(it=>{const v=norm(st.ans[K(it.n)]);push(it.n,it.skill,'Words: '+it.tiles.join(' | '),v,it.acc.join('  OR  '),1,it.acc.includes(v)?true:null)});
+ if(s.type==='combine')s.items.forEach(it=>{const v=norm(it.parts.map(p=>typeof p==='string'?p:(st.ans[K(it.n)+'_'+p]||'')).join(' '));push(it.n,it.skill,it.q+'  Given: '+it.parts.map(p=>typeof p==='string'?p:'____').join(' ')+(it.hint?'  ('+it.hint+')':''),v,it.acc.join('  OR  '),2,it.acc.includes(v)?true:null)});
+ if(s.type==='edit')Object.entries(s.ans).forEach(([n,o])=>{const v=norm(st.ans[K(n)]);const w=(s.text.join(' ').match(new RegExp('\\[\\['+n+'\\|([^\\]]+)'))||[])[1];push(n,o.skill,'Correct '+(w==='○'?'the missing punctuation (circle)':'the underlined word "'+w+'"'),v,o.a,1,v.toLowerCase()===String(o.a).toLowerCase())});
+ if(s.type==='comp')s.items.forEach(it=>{const k=K(it.n);
+  if(it.k==='tick'){const v=st.ans[k];push(it.n,it.skill,it.q+'  Options: '+it.o.join(' / '),v!=null&&v!==''?it.o[v]:'',it.o[it.a],1,v==null?false:+v===it.a)}
+  else if(it.k==='seq'){const v=it.ev.map((x,i)=>st.ans[k+'_'+i]||'?');push(it.n,it.skill,it.q+'  Events: '+it.ev.map((x,i)=>`[${i+1}] ${x}`).join(' '),it.ev.map((x,i)=>`[${i+1}]=${v[i]}`).join(', '),it.a.map((x,i)=>`[${i+1}]=${x}`).join(', '),1,v.join()===it.a.join())}
+  else{const v=norm(st.ans[k]),c=v.toLowerCase().replace(/[^a-z' ]/g,'').trim();push(it.n,it.skill,it.q+(it.lead?'  Answer starts: "'+it.lead+' …"':''),v,it.exp,1,(it.auto||[]).includes(c)?true:null)}})});return out}
+function score(){const r=rows();const got=r.reduce((a,x)=>a+(x.auto?x.marks:0),0),pend=r.filter(x=>x.auto===null).reduce((a,x)=>a+x.marks,0);return{r,got,pend}}
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function issueURL(){const{r,got,pend}=score(),d=new Date(st.start||Date.now());
+ const data={test:T.id,date:ymd(d),minutes:mins((st.end||Date.now())-st.start),sectionMinutes:Object.fromEntries(S.map((s,i)=>[s.id,mins(st.t[i])])),auto:`${got}/${total()-pend}`,needsMarking:pend,answers:Object.fromEntries(r.map(x=>[x.n,x.answer]))};
+ const body=`<!-- p2-english-results v1 -->\nResults for **${T.id}** (${T.title}), taken ${data.date}.\nAuto-marked ${data.auto}; ${pend} marks need marking. The weekly agent will mark this.\n\n\`\`\`json\n${JSON.stringify(data)}\n\`\`\`\n`;
+ return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`Results: ${T.id} (${data.date})`)}&body=${encodeURIComponent(body)}`}
+function pack(){const{r,got,pend}=score();const L=['=== P2 ENGLISH PRACTICE TEST: ANSWERS FOR AI MARKING ===',`Test: ${T.id} (${T.title}) | Primary 2, Singapore, age 8`,`Time used: ${mins((st.end||Date.now())-st.start)} min (${T.minutes||45} allowed) | per section: `+S.map((s,i)=>`${s.id} ${mins(st.t[i])}m`).join(', '),`Auto-marked: ${got} / ${total()-pend}. ${pend} marks need your judgement (NEEDS MARKING).`,'',
+ 'Mark every NEEDS MARKING item against the expected answer and check the auto-marks. Rules: word order 1 mark (exact order, capital letter, correct end mark); sentence combining 2 marks (1 structure with the given word, 1 complete accurate sentence incl. capital, comma after a fronted clause, full stop); comprehension answers must be complete, lifted phrases exact. Give the total out of '+total()+', a section table, error patterns, 3 priorities with short home activities, and 2–3 encouraging sentences for the child.',''];
+ S.forEach(s=>{L.push(`--- SECTION ${s.id}: ${s.title.toUpperCase()} (${marksOf(s)} marks) ---`);if(s.text)L.push('Passage: '+s.text.join(' ').replace(/\{(\d+)\}/g,'($1)____').replace(/\[\[(\d+)\|([^\]]+)\]\]/g,'($1)[$2]'));if(s.box)L.push('Word box: '+s.box.join(', '));
+  r.filter(x=>x.sec===s.id).forEach(x=>L.push(`[${s.id}${x.n}] ${x.skill} · ${x.marks} mark${x.marks>1?'s':''}`,`  Question: ${x.question}`,`  Answer given: ${x.answer}`,`  Expected: ${x.expected}`,`  Auto-mark: ${x.auto===null?'NEEDS MARKING':x.auto?'correct':'wrong'}`));L.push('')});
  return L.join('\n')}
-function done(){const r=rows(),secs=S.map(s=>{const rs=r.filter(x=>x.section.startsWith(s.id+' '));return{s,got:rs.reduce((a,x)=>a+(x.auto?x.marks:0),0),pend:rs.filter(x=>x.auto===null).reduce((a,x)=>a+x.marks,0),wrong:rs.filter(x=>x.auto===false)}});
- const got=secs.reduce((a,x)=>a+x.got,0),pend=secs.reduce((a,x)=>a+x.pend,0);
- app.innerHTML=`<div class="hero"><div><h1 style="font-size:clamp(32px,6vw,46px)">All done, ${esc((st.name||'Student').split(' ').pop())}! 🎉</h1><p>Great effort. Please give the device to Mum or Dad now.</p><div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sun" data-act="parent">Parent: see results</button><button class="btn ghost" data-act="review">Go back and check</button></div></div>${pic()}</div>
- <div id="parent" hidden><h2 style="margin-top:24px">Results so far</h2><div class="facts"><div><b>${got} / ${40-pend}</b>marks auto-marked</div><div><b>${pend}</b>marks for AI to judge</div><div><b>${mins(st.end-st.start)} min</b>time used (45 allowed)</div></div>
- <table><thead><tr><th>Section</th><th class="n">Auto</th><th class="n">For AI</th></tr></thead><tbody>${secs.map(x=>`<tr><td>${x.s.id} ${x.s.title}</td><td class="n">${x.got}/${x.s.marks-x.pend}</td><td class="n">${x.pend||'–'}</td></tr>`).join('')}</tbody></table>
+function done(){const{r,got,pend}=score();const secs=S.map(s=>{const rs=r.filter(x=>x.sec===s.id);return{s,got:rs.reduce((a,x)=>a+(x.auto?x.marks:0),0),pend:rs.filter(x=>x.auto===null).reduce((a,x)=>a+x.marks,0),wrong:rs.filter(x=>x.auto===false)}});
+ app.innerHTML=`<div class="hero"><div><h1 style="font-size:clamp(32px,6vw,46px)">All done${st.name?', '+esc(st.name.split(' ').pop()):''}! 🎉</h1><p>Great effort. Please give the device to Mum or Dad now.</p><div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sun" data-act="parent">Parent: see results</button><button class="btn ghost" data-act="review">Go back and check</button></div></div>${pic()}</div>
+ <div id="parent" hidden><h2 style="margin-top:24px">Results so far</h2><div class="facts"><div><b>${got} / ${total()-pend}</b>marks auto-marked</div><div><b>${pend}</b>marks still to mark</div><div><b>${mins(st.end-st.start)} min</b>time used (${T.minutes||45} allowed)</div></div>
+ <h3>Send to the weekly marking agent</h3><p class="tip">Opens GitHub with the results filled in. Tap <b>Submit new issue</b> there (signed in as hexis110). The agent marks everything and writes the next test.</p>
+ <div class="nav" style="justify-content:flex-start"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(issueURL())}" target="_blank" rel="noopener">Send results to GitHub</a></div>
+ <table><thead><tr><th>Section</th><th class="n">Auto</th><th class="n">To mark</th></tr></thead><tbody>${secs.map(x=>`<tr><td>${esc(x.s.id)} ${esc(x.s.title)}</td><td class="n">${x.got}/${marksOf(x.s)-x.pend}</td><td class="n">${x.pend||'–'}</td></tr>`).join('')}</tbody></table>
  <h3>Marked wrong automatically</h3>${secs.some(x=>x.wrong.length)?`<table><tbody>${secs.flatMap(x=>x.wrong).map(w=>`<tr><td>Q${w.n}</td><td>${esc(w.skill)}<br><span class="x">${esc(w.answer)}</span> → <span class="y">${esc(w.expected)}</span></td></tr>`).join('')}</tbody></table>`:'<p class="y">None so far!</p>'}
- <h3>Get AI to mark the rest</h3><p class="tip">Copy the marking pack and paste it into Claude (or another AI). It holds the passages, every answer, the answer key, and the marking rules, so the AI can mark the open-ended answers.</p>
- <label>Last tuition test results and teacher comments (optional, saved only on this device)<br><textarea data-k="last" id="last" rows="3" placeholder="e.g. A 5/5, B 3/5 … Teacher: ask Where? or Which way? …">${esc(st.ans.last)}</textarea></label>
- <div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-act="copy">Copy marking pack</button><button class="btn ghost" data-act="copyjson">Copy as JSON</button></div>
- <textarea id="pack" readonly aria-label="Marking pack"></textarea><p style="margin-top:20px"><button class="small" data-act="reset">Erase answers and start a fresh attempt</button></p></div>`;
+ <h3>Or mark it yourself with AI</h3><p class="tip">Copy the marking pack and paste it into Claude.</p><div class="nav" style="justify-content:flex-start"><button class="btn ghost" data-act="copy">Copy marking pack</button></div>
+ <textarea id="pack" readonly aria-label="Marking pack"></textarea><p style="margin-top:20px"><button class="small" data-act="reset">Erase answers and start this test again</button></p></div>`;
  document.getElementById('pack').value=pack()}
-view();
+
+(async()=>{try{const ix=await (await fetch('tests/index.json',{cache:'no-store'})).json();T=await (await fetch('tests/'+ix.latest,{cache:'no-store'})).json()}
+ catch(e){app.innerHTML='<h1>Could not load the test</h1><p>Check the internet connection, then close and reopen the app.</p>';return}
+ S=T.sections;KEY='p2eng-'+T.id;
+ try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!st){st=fresh();try{st.name=localStorage.getItem('p2eng-name')||''}catch(e){}}
+ view()})();
 }
 </script>
 </body>
