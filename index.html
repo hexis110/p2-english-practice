@@ -27,6 +27,7 @@ button{cursor:pointer}
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:10px max(4vw,14px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .top b{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.top[hidden]{display:none}
 .bar{flex:1 1 160px;height:12px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .4s}
 .clock{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px}
@@ -82,6 +83,27 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="top" id="top" hidden><b>English Practice Test</b><div class="bar"><i id="prog"></i></div><span class="clock" id="clock"></span></div>
 <main class="wrap"><div class="sheet" id="app"><h1>Loading the test…</h1></div></main>
 
+<style>
+.rv-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.score{display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:14px;padding:14px 18px;margin:8px 0 18px}
+.score b{flex:none;font-family:Fredoka,sans-serif;font-size:clamp(30px,6vw,42px);color:var(--blue);line-height:1;white-space:nowrap}
+.rsec{margin-top:26px}
+.rpass{background:var(--soft);border-radius:10px;padding:12px 16px;line-height:1.9;margin:6px 0 12px}
+.rpass p{margin:0 0 .6em}
+.rpass mark{background:light-dark(#d9f2e3,#1d4a33);color:inherit;padding:1px 6px;border-radius:5px;font-weight:700}
+.rpass s{opacity:.55}
+.rc{border:2px solid var(--line);border-left-width:8px;border-radius:12px;padding:12px 14px;margin:10px 0}
+.rc.ok{border-left-color:var(--ok)}.rc.bad{border-left-color:var(--coral)}.rc.part{border-left-color:var(--sun)}.rc.pend{border-left-color:var(--mute)}
+.rh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:4px}
+.rh .sk{color:var(--mute);font-size:15px}
+.badge{margin-left:auto;font-size:14px;font-weight:700;border-radius:20px;padding:2px 10px;background:var(--soft);white-space:nowrap}
+.ok .badge{color:var(--ok)}.bad .badge{color:var(--coral)}.part .badge{color:light-dark(#8a6100,#ffc83d)}
+.rc .why{margin-top:6px;background:light-dark(#fff7dc,#3a3220);border-radius:8px;padding:6px 10px;font-size:16px}
+.rc .note{margin-top:6px;font-size:16px;color:var(--mute)}
+.onlyfix .rc.ok{display:none}
+.past{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.past button{min-height:48px;border:2px solid var(--blue);background:var(--paper);color:var(--blue);border-radius:12px;padding:8px 16px;font-weight:700}
+</style>
 <script>
 {
 const REPO='hexis110/p2-english-practice';
@@ -90,7 +112,7 @@ const norm=s=>String(s||'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').re
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const K=n=>'n'+n;
 const app=document.getElementById('app'),topEl=document.getElementById('top');
-let T,S,KEY,st,enter=Date.now();
+let T,S,KEY,st,IX,RV=null,enter=Date.now();
 const fresh=()=>({name:'',cur:-1,ans:{},t:{},start:0,end:0});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));if(st.name)localStorage.setItem('p2eng-name',st.name)}catch(e){}};
 const marksOf=s=>s.type==='combine'?s.items.length*2:(s.items?s.items.length:Object.keys(s.ans).length);
@@ -125,8 +147,9 @@ function blanks(s){let c=0;const e=k=>{if(!norm(st.ans[k]))c++};
 function pic(){return `<svg viewBox="0 0 200 220" aria-hidden="true"><rect x="28" y="18" width="140" height="185" rx="10" fill="var(--soft)" stroke="var(--blue)" stroke-width="4"/><rect x="70" y="8" width="56" height="22" rx="6" fill="var(--sun)"/>${[60,88,116,144].map(y=>`<circle cx="52" cy="${y}" r="7" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M68 ${y}h78" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>`).join('')}<path d="M46 60l5 5 9-11M46 88l5 5 9-11" stroke="var(--coral)" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="rotate(35 150 160)"><rect x="140" y="110" width="20" height="80" rx="3" fill="var(--sun)"/><path d="M140 190h20l-10 18z" fill="#f3d6b0"/><path d="M147 202h6l-3 6z" fill="var(--ink)"/><rect x="140" y="104" width="20" height="10" fill="var(--coral)"/></g></svg>`}
 
 function view(){
+ if(RV){topEl.hidden=true;app.innerHTML=reviewHTML(RV);return}
  topEl.hidden=st.cur<0;document.getElementById('prog').style.width=Math.max(0,Math.min(st.cur,S.length))/S.length*100+'%';tick();
- if(st.cur<0){app.innerHTML=`<div class="hero"><div><h1 style="font-size:clamp(32px,6vw,46px)">Primary 2 English<br>${esc(T.title)}</h1><p>Hi there! This test has <b>${S.length} short sections</b> and <b>${total()} marks</b>. Take your time and read every question carefully. You have about <b>${T.minutes||45} minutes</b>.</p><label>Your name<br><input type="text" id="nm" value="${esc(st.name)}" placeholder="Type your name" style="width:100%"></label><div class="nav"><span></span><button class="btn sun" data-act="begin">${st.start?'Carry on':'Start the test'}</button></div></div>${pic()}</div>`;return}
+ if(st.cur<0){app.innerHTML=`<div class="hero"><div><h1 style="font-size:clamp(32px,6vw,46px)">Primary 2 English<br>${esc(T.title)}</h1><p>Hi there! This test has <b>${S.length} short sections</b> and <b>${total()} marks</b>. Take your time and read every question carefully. You have about <b>${T.minutes||45} minutes</b>.</p><label>Your name<br><input type="text" id="nm" value="${esc(st.name)}" placeholder="Type your name" style="width:100%"></label><div class="nav"><span></span><button class="btn sun" data-act="begin">${st.start?'Carry on':'Start the test'}</button></div></div>${pic()}</div>${pastList()}`;return}
  if(st.cur>=S.length){done();return}
  const s=S[st.cur];
  app.innerHTML=`<h2>Section ${esc(s.id)}: ${esc(s.title)} <span class="tip">(${marksOf(s)} marks)</span></h2><div class="inst">${esc(s.inst)}${s.tip?`<div class="tip">${esc(s.tip)}</div>`:''}</div>${R[s.type](s)}<div id="warn"></div><div class="nav"><button class="btn ghost" data-act="back">${st.cur?'← Back':'← Start page'}</button><button class="btn" data-act="next">${st.cur===S.length-1?'Finish ✓':'Next →'}</button></div>`;
@@ -143,13 +166,17 @@ document.addEventListener('click',e=>{
  if(b.dataset.clear){const k=K(b.dataset.clear);st.ans[k]='';app.querySelector(`[data-k="${k}"]`).value='';save();refreshTiles(b.dataset.clear);return}
  if(b.dataset.act==='parent'){document.getElementById('parent').hidden=false;b.hidden=true;return}
  if(b.dataset.act==='copy'){const txt=pack(),t=document.getElementById('pack');t.value=txt;const p=navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject();p.then(()=>{b.textContent='Copied ✓'},()=>{t.select();b.textContent='Select all and copy from the box'});return}
- if(b.dataset.act==='review'){st.cur=S.length-1;st.end=0;enter=Date.now();save();view();return}
+ if(b.dataset.act==='answers'){if(!st.reviewed&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Yes, show me';document.getElementById('lockmsg').innerHTML='<p class="warn">After you look at the answers, you cannot change your own answers any more. Tap again if you are ready.</p>';return}st.reviewed=1;save();openReview(T,st,true);return}
+ if(b.dataset.act==='past'){openPast(b.dataset.id);return}
+ if(b.dataset.act==='rvback'){RV=null;view();scrollTo(0,0);return}
+ if(b.dataset.act==='onlyfix'){const c=document.getElementById('rv');c.classList.toggle('onlyfix');b.textContent=c.classList.contains('onlyfix')?'Show all questions':'Show only the ones to fix';return}
+ if(b.dataset.act==='review'){if(st.reviewed)return;st.cur=S.length-1;st.end=0;enter=Date.now();save();view();return}
  if(b.dataset.act==='reset'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to erase all answers';return}st=fresh();try{localStorage.removeItem(KEY)}catch(e){}view();return}
 });
 function refreshTiles(n){for(const s of S)if(s.type==='order'){const it=s.items.find(i=>String(i.n)===String(n));if(!it)continue;const u=usedTiles(it);app.querySelectorAll(`[data-tile="${n}"]`).forEach((t,i)=>t.classList.toggle('used',u[i]))}}
 document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k)return;st.ans[k]=e.target.value;save();if(e.target.tagName==='TEXTAREA'&&/^n\d+$/.test(k))refreshTiles(k.slice(1));if(e.target.tagName==='SELECT'&&S[st.cur]?.type==='cloze')view()});
 
-function rows(){const out=[];S.forEach(s=>{
+function rows(t=T,a=st){const S=t.sections,st=a;const out=[];S.forEach(s=>{
  const push=(n,skill,q,given,exp,marks,auto)=>out.push({sec:s.id,section:s.id+' '+s.title,n:+n,skill,question:q,answer:given||'(blank)',expected:exp,marks,auto});
  if(s.type==='mcq')s.items.forEach(it=>{const v=st.ans[K(it.n)];push(it.n,it.skill,it.q+'  Options: '+it.o.map((o,i)=>`(${i+1}) ${o}`).join(' '),v!=null&&v!==''?`(${+v+1}) ${it.o[v]}`:'',`(${it.a+1}) ${it.o[it.a]}`,1,v==null?false:+v===it.a)});
  if(s.type==='cloze')Object.entries(s.ans).forEach(([n,a])=>{const v=st.ans[K(n)];push(n,s.skill,'Blank ('+n+') in the passage',v,a,1,v===a)});
@@ -172,7 +199,7 @@ function pack(){const{r,got,pend}=score();const L=['=== P2 ENGLISH PRACTICE TEST
   r.filter(x=>x.sec===s.id).forEach(x=>L.push(`[${s.id}${x.n}] ${x.skill} · ${x.marks} mark${x.marks>1?'s':''}`,`  Question: ${x.question}`,`  Answer given: ${x.answer}`,`  Expected: ${x.expected}`,`  Auto-mark: ${x.auto===null?'NEEDS MARKING':x.auto?'correct':'wrong'}`));L.push('')});
  return L.join('\n')}
 function done(){const{r,got,pend}=score();const secs=S.map(s=>{const rs=r.filter(x=>x.sec===s.id);return{s,got:rs.reduce((a,x)=>a+(x.auto?x.marks:0),0),pend:rs.filter(x=>x.auto===null).reduce((a,x)=>a+x.marks,0),wrong:rs.filter(x=>x.auto===false)}});
- app.innerHTML=`<div class="hero"><div><h1 style="font-size:clamp(32px,6vw,46px)">All done${st.name?', '+esc(st.name.split(' ').pop()):''}! 🎉</h1><p>Great effort. Please give the device to Mum or Dad now.</p><div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sun" data-act="parent">Parent: see results</button><button class="btn ghost" data-act="review">Go back and check</button></div></div>${pic()}</div>
+ app.innerHTML=`<div class="hero"><div><h1 style="font-size:clamp(32px,6vw,46px)">All done${st.name?', '+esc(st.name.split(' ').pop()):''}! 🎉</h1><p>Great effort! Ask Mum or Dad to send your results. Then you can look at the right answers.</p><div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sun" data-act="answers">See the right answers</button>${st.reviewed?'':'<button class="btn ghost" data-act="review">Go back and check</button>'}<button class="btn ghost" data-act="parent">Parent: see results</button></div><div id="lockmsg"></div></div>${pic()}</div>${pastList()}
  <div id="parent" hidden><h2 style="margin-top:24px">Results so far</h2><div class="facts"><div><b>${got} / ${total()-pend}</b>marks auto-marked</div><div><b>${pend}</b>marks still to mark</div><div><b>${mins(st.end-st.start)} min</b>time used (${T.minutes||45} allowed)</div></div>
  <h3>Send to the weekly marking agent</h3><p class="tip">Opens GitHub with the results filled in. Tap <b>Submit new issue</b> there (signed in as hexis110). The agent marks everything and writes the next test.</p>
  <div class="nav" style="justify-content:flex-start"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(issueURL())}" target="_blank" rel="noopener">Send results to GitHub</a></div>
@@ -182,7 +209,30 @@ function done(){const{r,got,pend}=score();const secs=S.map(s=>{const rs=r.filter
  <textarea id="pack" readonly aria-label="Marking pack"></textarea><p style="margin-top:20px"><button class="small" data-act="reset">Erase answers and start this test again</button></p></div>`;
  document.getElementById('pack').value=pack()}
 
-(async()=>{try{const ix=await (await fetch('tests/index.json',{cache:'no-store'})).json();T=await (await fetch('tests/'+ix.latest,{cache:'no-store'})).json()}
+async function loadRes(id){try{const r=await fetch('results/'+id+'.json',{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
+function saved(id){try{const a=JSON.parse(localStorage.getItem('p2eng-'+id));return a&&a.end?a:null}catch(e){return null}}
+function pastList(){const l=(IX?.tests||[]).filter(x=>x.id!==T.id&&saved(x.id));return l.length?`<div class="rsec"><h3>Look back at your past tests</h3><div class="past">${l.reverse().map(x=>`<button data-act="past" data-id="${esc(x.id)}">${esc(x.title)}</button>`).join('')}</div></div>`:''}
+async function openReview(t,a,cur){app.innerHTML='<h2>Loading the answers…</h2>';const res=await loadRes(t.id);RV={t,a,res,cur};view();scrollTo(0,0)}
+async function openPast(id){const x=IX.tests.find(y=>y.id===id);try{const t=await (await fetch('tests/'+x.file,{cache:'no-store'})).json();openReview(t,saved(id),false)}catch(e){app.innerHTML='<h2>Could not load that test.</h2><button class="btn" data-act="rvback">Back</button>'}}
+function whyMap(t){const m={};t.sections.forEach(s=>{(s.items||[]).forEach(it=>{if(it.why)m[it.n]=it.why});if(s.type==='cloze')Object.entries(s.why||{}).forEach(([n,w])=>m[n]=w);if(s.type==='edit')Object.entries(s.ans).forEach(([n,o])=>{if(o.why)m[n]=o.why})});return m}
+function passage(s){if(s.type==='cloze')return s.text.map(p=>'<p>'+esc(p).replace(/\{(\d+)\}/g,(m,n)=>`(${n}) <mark>${esc(s.ans[n])}</mark>`)+'</p>').join('');
+ if(s.type==='edit')return s.text.map(p=>'<p>'+esc(p).replace(/\[\[(\d+)\|([^\]]+)\]\]/g,(m,n,w)=>`(${n}) `+(w==='○'?'':`<s>${w}</s> `)+`<mark>${esc(s.ans[n].a)}</mark>`)+'</p>').join('');
+ if(s.type==='comp')return s.text.map(p=>`<p>${md(p)}</p>`).join('');return ''}
+function reviewHTML({t,a,res,cur}){const r=rows(t,a),why=whyMap(t),lost=res?res.lost||{}:null;
+ const V=x=>{if(lost){const l=lost[x.n];return l?{c:l.got?'part':'bad',got:l.got,note:l.note}:{c:'ok',got:x.marks}}return x.auto===null?{c:'pend'}:{c:x.auto?'ok':'bad',got:x.auto?x.marks:0}};
+ const lab={ok:'✓ Correct',bad:'✗ Not yet',part:'Half marks',pend:'To be checked'};
+ const vs=r.map(x=>({x,v:V(x)}));const got=vs.reduce((s,y)=>s+(y.v.got||0),0),pend=vs.filter(y=>y.v.c==='pend').reduce((s,y)=>s+y.x.marks,0),max=t.sections.reduce((s,z)=>s+marksOf(z),0);
+ const qtxt=q=>q.split(/  (Options|Events|Given|Answer starts):/)[0];
+ const exp=x=>String(x.expected).split('  OR  ')[0];
+ const card=({x,v})=>{const sec=t.sections.find(z=>z.id===x.sec),blank=sec.type==='cloze'||sec.type==='edit';return `<div class="rc ${v.c}"><div class="rh"><span class="qn">${x.n}.</span><span class="sk">${esc(x.skill)}</span><span class="badge">${lab[v.c]}${v.c==='part'?` ${v.got}/${x.marks}`:''}</span></div>${blank?'':`<div>${esc(qtxt(x.question))}</div>`}<div>Your answer: <b>${esc(x.answer)}</b></div>${v.c==='ok'?'':`<div>${v.c==='pend'?'Model answer':'Right answer'}: <b class="y">${esc(exp(x))}</b></div>`}${v.note?`<div class="note">Marker's note: ${esc(v.note)}</div>`:''}${why[x.n]?`<div class="why"><b>Why:</b> ${esc(why[x.n])}</div>`:''}</div>`};
+ return `<div class="rv-top"><button class="btn ghost" data-act="rvback">← Back</button><button class="small" data-act="onlyfix">Show only the ones to fix</button></div>
+ <h1>${esc(t.title)}: the answers</h1>
+ <div class="score"><b>${res?res.total+' / '+res.max:got+' / '+(max-pend)}</b><div>${res?esc(res.message||'Marked by your weekly marker.'):pend?`Marked so far. The weekly marker will check your ${pend} marks of written answers.`:'All your answers are marked.'}</div></div>
+ <p class="tip">Green means correct. Read the <b>Why</b> notes on the others, then try saying the right answer out loud.</p>
+ <div id="rv">${t.sections.map(s=>`<div class="rsec"><h2>Section ${esc(s.id)}: ${esc(s.title)}</h2>${s.type==='cloze'||s.type==='edit'?`<div class="tip">The passage with the right words:</div>`:''}${passage(s)?`<div class="rpass">${passage(s)}</div>`:''}${vs.filter(y=>y.x.sec===s.id).map(card).join('')}</div>`).join('')}</div>
+ <div class="nav"><button class="btn ghost" data-act="rvback">← Back</button><span></span></div>`}
+
+(async()=>{try{IX=await (await fetch('tests/index.json',{cache:'no-store'})).json();const ix=IX;T=await (await fetch('tests/'+ix.latest,{cache:'no-store'})).json()}
  catch(e){app.innerHTML='<h1>Could not load the test</h1><p>Check the internet connection, then close and reopen the app.</p>';return}
  S=T.sections;KEY='p2eng-'+T.id;
  try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}

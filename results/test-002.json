@@ -1,0 +1,65 @@
+{
+ "test": "test-002",
+ "issue": 2,
+ "date": "2026-12-12",
+ "total": 31,
+ "max": 40,
+ "sections": {
+  "A": "3/3",
+  "B": "1/4",
+  "C": "5/6",
+  "D": "5/5",
+  "E": "2/4",
+  "F": "5/6",
+  "G": "4/6",
+  "H": "6/6"
+ },
+ "message": "Wow, 31 out of 40! Your capital letters and full stops were perfect this time, and you got every comprehension question right. Next, learn 'as wise as an owl' and check your past tense words like taught and ate.",
+ "lost": {
+  "5": {
+   "got": 0,
+   "max": 1,
+   "note": "\"as wise as an owl\". You chose eagle last time too, so try to remember owl!"
+  },
+  "6": {
+   "got": 0,
+   "max": 1,
+   "note": "A school of fish; a flock is for birds or sheep."
+  },
+  "7": {
+   "got": 0,
+   "max": 1,
+   "note": "No \"has\" or \"had\", so the simple past ate is needed."
+  },
+  "13": {
+   "got": 0,
+   "max": 1,
+   "note": "Walked around the edge of the pond."
+  },
+  "21": {
+   "got": 0,
+   "max": 1,
+   "note": "Did not know the \"What a …!\" pattern; wrong end mark."
+  },
+  "22": {
+   "got": 0,
+   "max": 1,
+   "note": "Used \"MRT\" twice and put \"located\" in the wrong place."
+  },
+  "23": {
+   "got": 1,
+   "max": 2,
+   "note": "Structure and comma right (1 mark). Added \"can't\", which changes the meaning."
+  },
+  "29": {
+   "got": 0,
+   "max": 1,
+   "note": "Wrote a noun instead of the past tense of teach."
+  },
+  "30": {
+   "got": 0,
+   "max": 1,
+   "note": "American spelling; P2 papers in Singapore use British spelling. You sounded it out well!"
+  }
+ }
+}

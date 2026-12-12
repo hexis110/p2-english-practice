@@ -25,22 +25,40 @@
      "n": 1,
      "skill": "Irregular past tense (teach → taught)",
      "q": "Last term, Mr Goh ____ our class how to fold paper cranes.",
-     "o": ["teached", "taught", "teaches", "thought"],
-     "a": 1
+     "o": [
+      "teached",
+      "taught",
+      "teaches",
+      "thought"
+     ],
+     "a": 1,
+     "why": "The past tense of teach is taught. There is no word 'teached'. 'Thought' comes from think."
     },
     {
      "n": 2,
      "skill": "Verb forms: has + past participle (eaten)",
      "q": "Wei Ming has already ____ his lunch, so he is not hungry now.",
-     "o": ["ate", "eat", "eaten", "eight"],
-     "a": 2
+     "o": [
+      "ate",
+      "eat",
+      "eaten",
+      "eight"
+     ],
+     "a": 2,
+     "why": "After has or have, use eaten, not ate. 'Has already eaten' tells us it is done."
     },
     {
      "n": 3,
      "skill": "Reflexive pronouns",
      "q": "Nobody helped the twins. They made the birthday card all by ____.",
-     "o": ["themselves", "theirselves", "himself", "them"],
-     "a": 0
+     "o": [
+      "themselves",
+      "theirselves",
+      "himself",
+      "them"
+     ],
+     "a": 0,
+     "why": "For they, use themselves. 'Theirselves' is not a real word."
     }
    ]
   },
@@ -54,29 +72,53 @@
      "n": 4,
      "skill": "Similes (as … as a …)",
      "q": "In the story, the old tortoise knew the answer to every riddle. It was as wise as an ____.",
-     "o": ["eagle", "eel", "owl", "ant"],
-     "a": 2
+     "o": [
+      "eagle",
+      "eel",
+      "owl",
+      "ant"
+     ],
+     "a": 2,
+     "why": "Owls are thought to be clever, so we say 'as wise as an owl'."
     },
     {
      "n": 5,
      "skill": "Collective nouns",
      "q": "On the farm, we watched a ____ of cows eating grass in the field.",
-     "o": ["school", "herd", "flock", "bunch"],
-     "a": 1
+     "o": [
+      "school",
+      "herd",
+      "flock",
+      "bunch"
+     ],
+     "a": 1,
+     "why": "A group of cows is a herd. A school is for fish and a flock is for birds or sheep."
     },
     {
      "n": 6,
      "skill": "Homophones (write / right)",
      "q": "Please ____ your name and class at the top of the page.",
-     "o": ["right", "write", "white", "ride"],
-     "a": 1
+     "o": [
+      "right",
+      "write",
+      "white",
+      "ride"
+     ],
+     "a": 1,
+     "why": "Write means to put words on paper. Right sounds the same but means correct or the opposite of left."
     },
     {
      "n": 7,
      "skill": "Opposites",
      "q": "The red box was full of books, but the blue box was so ____ that Siti could carry it with one hand.",
-     "o": ["bright", "strong", "light", "heavy"],
-     "a": 2
+     "o": [
+      "bright",
+      "strong",
+      "light",
+      "heavy"
+     ],
+     "a": 2,
+     "why": "The box was easy to carry with one hand, so it was light, the opposite of heavy."
     }
    ]
   },
@@ -87,7 +129,16 @@
    "inst": "Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.",
    "tip": "Tip from your teacher: ask \"Where?\" or \"Which way?\" to choose the word. Around means in a circle. Through means in one side and out of the other.",
    "skill": "Prepositions of place & direction",
-   "box": ["above", "along", "around", "beside", "between", "through", "towards", "under"],
+   "box": [
+    "above",
+    "along",
+    "around",
+    "beside",
+    "between",
+    "through",
+    "towards",
+    "under"
+   ],
    "text": [
     "On Sunday morning, Arif and his dad went cycling. First, they rode {8} a long, straight path by the canal. Soon they came to a dark tunnel. They rode {9} it and came out into the sunshine at the other end.",
     "At the park, they cycled all the way {10} the big lake three times, back to where they had started. Then Dad parked the bicycles {11} a bench, and they sat down to rest.",
@@ -100,6 +151,14 @@
     "11": "beside",
     "12": "towards",
     "13": "above"
+   },
+   "why": {
+    "8": "Ask 'Which way?' They rode next to the canal, from one end to the other: along.",
+    "9": "They went in one end of the tunnel and out the other: through.",
+    "10": "They went in a circle and came back to the start: around.",
+    "11": "The bikes were next to the bench: beside.",
+    "12": "The puppy ran in their direction: towards.",
+    "13": "The kites were higher than the trees: above."
    }
   },
   {
@@ -108,7 +167,15 @@
    "type": "cloze",
    "inst": "Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.",
    "skill": "Vocabulary in context",
-   "box": ["common", "shelter", "allow", "observe", "rare", "forget", "spotted"],
+   "box": [
+    "common",
+    "shelter",
+    "allow",
+    "observe",
+    "rare",
+    "forget",
+    "spotted"
+   ],
    "text": [
     "Otters are playful animals that live near rivers and the sea. About thirty years ago, otters were {14} in Singapore, and few people ever saw one. Today, families of otters are often {15} swimming at Marina Bay and Bishan Park.",
     "Otters make their homes in holes in the riverbank. These homes give the baby otters {16} from the rain. Park rangers do not {17} people to feed the otters or to go too near them. Instead, visitors should {18} them quietly from far away."
@@ -119,6 +186,13 @@
     "16": "shelter",
     "17": "allow",
     "18": "observe"
+   },
+   "why": {
+    "14": "Few people ever saw one, so otters were rare.",
+    "15": "Spotted means seen. Families of otters are often seen now.",
+    "16": "Shelter keeps you safe from rain.",
+    "17": "Allow means let. Rangers do not let people feed otters.",
+    "18": "Observe means watch carefully."
    }
   },
   {
@@ -131,39 +205,74 @@
     {
      "n": 19,
      "skill": "Word order: What a …! exclamation",
-     "tiles": ["mess", "you", "what", "made", "big", "a"],
+     "tiles": [
+      "mess",
+      "you",
+      "what",
+      "made",
+      "big",
+      "a"
+     ],
      "acc": [
       "What a big mess you made!"
-     ]
+     ],
+     "why": "Exclamations can start with 'What a …' and end with !"
     },
     {
      "n": 20,
      "skill": "Word order: How …! exclamation",
-     "tiles": ["the", "how", "are", "beautiful", "fireworks"],
+     "tiles": [
+      "the",
+      "how",
+      "are",
+      "beautiful",
+      "fireworks"
+     ],
      "acc": [
       "How beautiful the fireworks are!",
       "How beautiful are the fireworks?"
-     ]
+     ],
+     "why": "Exclamations can start with 'How …' and end with ! The question form also works."
     },
     {
      "n": 21,
      "skill": "Word order: question with did",
-     "tiles": ["the", "morning", "you", "feed", "did", "this", "goldfish"],
+     "tiles": [
+      "the",
+      "morning",
+      "you",
+      "feed",
+      "did",
+      "this",
+      "goldfish"
+     ],
      "acc": [
       "Did you feed the goldfish this morning?",
       "This morning, did you feed the goldfish?",
       "This morning did you feed the goldfish?"
-     ]
+     ],
+     "why": "Questions with 'did' start with Did and end with a question mark."
     },
     {
      "n": 22,
      "skill": "Word order: Although + every tile once",
-     "tiles": ["was", "late", "the", "although", "still", "it", "shop", "open", "was"],
+     "tiles": [
+      "was",
+      "late",
+      "the",
+      "although",
+      "still",
+      "it",
+      "shop",
+      "open",
+      "was"
+     ],
      "acc": [
       "Although it was late, the shop was still open.",
       "Although it was late the shop was still open.",
       "The shop was still open although it was late."
-     ]
+     ],
+     "why": "Use every tile once. Put a comma after the 'Although …' part when it comes first."
     }
    ]
   },
@@ -178,31 +287,44 @@
      "n": 23,
      "skill": "Combining: Although (fronted clause + comma)",
      "q": "The sun was shining. It was very windy at the beach.",
-     "parts": ["Although", 0],
+     "parts": [
+      "Although",
+      0
+     ],
      "acc": [
       "Although the sun was shining, it was very windy at the beach."
-     ]
+     ],
+     "why": "Start with Although, then put a comma before the second part."
     },
     {
      "n": 24,
      "skill": "Combining: so (result)",
      "q": "It was raining heavily. We stayed indoors and played board games.",
-     "parts": [0, "so", 1],
+     "parts": [
+      0,
+      "so",
+      1
+     ],
      "acc": [
       "It was raining heavily, so we stayed indoors and played board games.",
       "It was raining heavily so we stayed indoors and played board games."
-     ]
+     ],
+     "why": "'So' joins the reason to what happened because of it. Keep every word the same."
     },
     {
      "n": 25,
      "skill": "Combining: After (fronted clause + comma)",
      "q": "Mum finished cooking. Then she called us for dinner.",
-     "parts": ["After", 0],
+     "parts": [
+      "After",
+      0
+     ],
      "acc": [
       "After Mum finished cooking, she called us for dinner.",
       "After Mum had finished cooking, she called us for dinner.",
       "After finishing cooking, Mum called us for dinner."
-     ]
+     ],
+     "why": "Start with After, then put a comma before the second part."
     }
    ]
   },
@@ -218,12 +340,36 @@
     "The bubbles shone in every [[30|colur]] of the rainbow. \"Can we make bubbles at home [[31|○]]\" asked Kavya."
    ],
    "ans": {
-    "26": {"a": "an", "skill": "Articles (a / an)"},
-    "27": {"a": "taught", "skill": "Irregular past tense"},
-    "28": {"a": "children", "skill": "Irregular plurals"},
-    "29": {"a": "seen", "skill": "Verb forms: had + past participle"},
-    "30": {"a": "colour", "skill": "British spelling (sound out)"},
-    "31": {"a": "?", "skill": "Punctuation (question mark in speech)"}
+    "26": {
+     "a": "an",
+     "skill": "Articles (a / an)",
+     "why": "Use 'an' before a vowel sound: an umbrella."
+    },
+    "27": {
+     "a": "taught",
+     "skill": "Irregular past tense",
+     "why": "The past tense of teach is taught."
+    },
+    "28": {
+     "a": "children",
+     "skill": "Irregular plurals",
+     "why": "One child, many children. We never say childs."
+    },
+    "29": {
+     "a": "seen",
+     "skill": "Verb forms: had + past participle",
+     "why": "After had or has, use seen, not saw."
+    },
+    "30": {
+     "a": "colour",
+     "skill": "British spelling (sound out)",
+     "why": "Sound it out: col-our. British spelling has 'our'."
+    },
+    "31": {
+     "a": "?",
+     "skill": "Punctuation (question mark in speech)",
+     "why": "Kavya is asking a question, so it needs a question mark."
+    }
    }
   },
   {
@@ -249,7 +395,8 @@
       "very worried",
       "a little angry"
      ],
-     "a": 1
+     "a": 1,
+     "why": "'Worried sick' means very, very worried. It does not mean the owner was really ill."
     },
     {
      "n": 33,
@@ -257,7 +404,11 @@
      "skill": "Lifting an exact phrase",
      "q": "Which two words in paragraph 2 show that Marcus thought Ethan should keep the wallet?",
      "exp": "Finders keepers (exact two words)",
-     "auto": ["Finders keepers", "finders keepers"]
+     "auto": [
+      "Finders keepers",
+      "finders keepers"
+     ],
+     "why": "Copy the exact words from the story: 'Finders keepers'."
     },
     {
      "n": 34,
@@ -265,21 +416,24 @@
      "skill": "Answering \"why\" in full",
      "q": "Why did Ethan not keep the wallet?",
      "lead": "Ethan did not keep the wallet because",
-     "exp": "he knew the owner must be (very) worried. Must mention the owner being worried."
+     "exp": "he knew the owner must be (very) worried. Must mention the owner being worried.",
+     "why": "The story says Ethan knew the owner must be worried sick. That is the reason."
     },
     {
      "n": 35,
      "k": "text",
      "skill": "Inference (using clues)",
      "q": "How do you think the old lady found out who had returned her wallet?",
-     "exp": "The officer (at the police centre) had written down Ethan's name and address / the police told her. Must link to the officer or police centre."
+     "exp": "The officer (at the police centre) had written down Ethan's name and address / the police told her. Must link to the officer or police centre.",
+     "why": "Clue: the officer wrote down Ethan's name and address, so the police could tell the old lady."
     },
     {
      "n": 36,
      "k": "text",
      "skill": "Finding two details",
      "q": "Besides money, name two things that were inside the wallet.",
-     "exp": "A library card AND a photo (of an old lady and a little girl / her granddaughter). Both needed for the mark."
+     "exp": "A library card AND a photo (of an old lady and a little girl / her granddaughter). Both needed for the mark.",
+     "why": "Paragraph 1 lists the money, a library card and a photo. You need both the card and the photo."
     },
     {
      "n": 37,
@@ -292,7 +446,13 @@
       "Ethan found a wallet under a bench.",
       "Marcus said, \"Finders keepers!\""
      ],
-     "a": ["4", "3", "1", "2"]
+     "a": [
+      "4",
+      "3",
+      "1",
+      "2"
+     ],
+     "why": "Find each event in the story: wallet found, Marcus spoke, phone rang, then the kueh visit."
     }
    ]
   }

@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Check a test JSON file before it goes live.
 
-Usage: python3 tools/validate.py tests/test-002.json [--index]
+Usage: python3 tools/validate.py tests/test-002.json [--index] [--strict]
+       python3 tools/validate.py results/test-002.json
 Exits 1 and lists every problem if the test would break the app or has an ambiguous key.
 --index also checks that tests/index.json points at an existing file.
+--strict also requires a child-friendly "why" explanation for every question (required for new tests).
+A results/test-NNN.json path is checked as a marking file instead.
 """
 import json, os, re, sys
 from collections import Counter
 
 errs, warns = [], []
+STRICT = "--strict" in sys.argv
 def err(m): errs.append(m)
 def warn(m): warns.append(m)
 
@@ -96,6 +100,15 @@ def check(path):
                     err(f"Q{it['n']}: comp item k must be tick, text or seq")
         else:
             err(f"{where}: unknown type '{ty}'")
+    if STRICT:
+        for s in t.get("sections", []):
+            if s.get("type") == "cloze":
+                miss = [n for n in s.get("ans", {}) if not (s.get("why") or {}).get(n)]
+            elif s.get("type") == "edit":
+                miss = [n for n, a in s.get("ans", {}).items() if not a.get("why")]
+            else:
+                miss = [it["n"] for it in s.get("items", []) if not it.get("why")]
+            if miss: err(f"section {s.get('id')}: missing 'why' for {miss}")
     if sorted(nums) != list(range(1, len(nums) + 1)): err(f"question numbers must run 1..{len(nums)} with no gaps or repeats (got {sorted(nums)})")
     if marks != 40: warn(f"total marks = {marks} (expected 40)")
     print(f"{path}: {len(nums)} questions, {marks} marks")
@@ -108,8 +121,36 @@ def check_index():
     if not os.path.exists(os.path.join("tests", ix.get("latest", ""))): err("tests/index.json 'latest' points at a missing file")
     if ix.get("latest") not in [x.get("file") for x in ix.get("tests", [])]: err("tests/index.json: 'latest' must also be listed in 'tests'")
 
+def check_results(path):
+    try:
+        r = json.load(open(path, encoding="utf-8"))
+    except Exception as e:
+        err(f"cannot parse JSON: {e}"); return
+    fid = os.path.splitext(os.path.basename(path))[0]
+    for k in ("test", "issue", "date", "total", "max", "sections", "message", "lost"):
+        if k not in r: err(f"missing '{k}'")
+    if r.get("test") != fid: err("'test' must equal the file name")
+    tp = os.path.join("tests", fid + ".json")
+    if not os.path.exists(tp): err(f"no test file {tp}"); return
+    t = json.load(open(tp, encoding="utf-8"))
+    mx = {}
+    for s in t["sections"]:
+        if s["type"] in ("cloze", "edit"): mx.update({str(n): 1 for n in s["ans"]})
+        else: mx.update({str(it["n"]): 2 if s["type"] == "combine" else 1 for it in s["items"]})
+    lost = 0
+    for n, v in r.get("lost", {}).items():
+        if n not in mx: err(f"lost: no question {n}"); continue
+        if v.get("max") != mx[n]: err(f"lost {n}: max must be {mx[n]}")
+        if not 0 <= v.get("got", -1) < mx[n]: err(f"lost {n}: got must be 0..{mx[n]-1}")
+        if not v.get("note"): err(f"lost {n}: needs a note")
+        lost += v.get("max", 0) - v.get("got", 0)
+    if r.get("total") != 40 - lost: err(f"total {r.get('total')} != 40 minus lost marks ({40 - lost})")
+    print(f"{path}: {r.get('total')}/40, {len(r.get('lost', {}))} questions with lost marks")
+
 for a in sys.argv[1:]:
     if a == "--index": check_index()
+    elif a == "--strict": pass
+    elif os.path.basename(os.path.dirname(os.path.abspath(a))) == "results": check_results(a)
     else: check(a)
 for w in warns: print("WARNING:", w)
 for e in errs: print("ERROR:", e)

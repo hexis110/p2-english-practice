@@ -7,7 +7,8 @@ You run once a week. Your job: mark any new results, update `progress.md`, and, 
 - `index.html`: the app. It loads `tests/index.json`, then the file named in `latest`. **Do not edit the app** unless the parent asks.
 - `tests/test-NNN.json`: one file per test. Copy the structure of `tests/test-001.json` exactly.
 - `tests/index.json`: `{"latest": "test-NNN.json", "tests": [{file, id, title, created}, ...]}`
-- `results/issue-<N>.md`: your marking of each results issue. Its existence means that issue is done.
+- `results/issue-<N>.md`: your marking of each results issue for the parent. Its existence means that issue is done.
+- `results/<test-id>.json`: the same marking as data. The app shows it to the child on her answer-review screen.
 - `progress.md`: score history, skill tracker and notes. Read it first, and update it every time you mark results.
 - `tools/validate.py`: run it on every new test before publishing.
 
@@ -36,6 +37,18 @@ Write `results/issue-<N>.md`, containing:
 - the error patterns you see
 - whether time per section looks rushed, which can show as carelessness
 
+Also write `results/<test-id>.json` (e.g. `results/test-003.json`), which the child sees in the app:
+
+```json
+{"test": "test-003", "issue": 3, "date": "2026-12-13", "total": 33, "max": 40,
+ "sections": {"A": "3/3", "B": "4/4", "...": "..."},
+ "message": "1–2 warm sentences written TO the child: one thing she did well, one thing to practise.",
+ "lost": {"5": {"got": 0, "max": 1, "note": "Short, kind, child-readable reason (max 20 words)."},
+          "24": {"got": 1, "max": 2, "note": "Good joining word! You left out the word 'a'."}}}
+```
+
+List only questions where she lost marks. `max` is 2 for sentence combining and 1 for everything else. `total` must equal 40 minus the marks lost. Write the notes and the message for an 8-year-old: no marking jargon, no names. Check it with `python3 tools/validate.py results/<test-id>.json`. If the same test was submitted twice, the file reflects the newest submission.
+
 ## 3. Update progress.md
 
 - Add a row to the score history.
@@ -57,19 +70,20 @@ Make `tests/test-NNN.json` (next number, zero-padded) with the same 8 sections, 
 - **Answers:** each blank or question must have exactly one defensible answer. Distractors must be clearly wrong in context, but attractive to a child who has the weakness. In cloze sections, the box must hold exactly two more words than blanks, and each box word may be used once. Word-order tiles keep proper nouns and "I" capitalised and everything else lowercase. List every reasonable order in `acc`.
 - **Keep it kind:** no violence, injury detail, scary or upsetting themes.
 - **Tips:** include `tip` lines that echo the teacher's advice in `progress.md` where relevant.
+- **Explanations:** every question needs a `why`: one or two short sentences (max 25 words) that an 8-year-old can read. It explains the rule or the clue in the passage, not just the answer. The app shows these on the answer-review screen. Where to put it: `why` on each item in mcq, order, combine and comp sections; for a cloze section, a `why` object keyed by blank number (`{"8": "..."}`); for an edit section, `why` inside each `ans` entry (`{"a": "an", "skill": "...", "why": "..."}`).
 - **Header:** set `id`, `title` ("Practice Test N"), `created` (today, Singapore time), `minutes` 45, and `focus` (a list of the skills targeted).
 
 Then run:
 
 ```
-python3 tools/validate.py tests/test-NNN.json
+python3 tools/validate.py tests/test-NNN.json --strict
 ```
 
-Fix every error and re-run until it prints OK. Then re-read the whole test once as a child would: check each blank has a single answer and no answer is given away by another question. Finally, add the file to `tests/index.json` and set `latest` to it, then run `python3 tools/validate.py tests/test-NNN.json --index`.
+Fix every error and re-run until it prints OK. Then re-read the whole test once as a child would: check each blank has a single answer and no answer is given away by another question. Finally, add the file to `tests/index.json` and set `latest` to it, then run `python3 tools/validate.py tests/test-NNN.json --index --strict`.
 
 ## 6. Publish
 
-Commit everything (results files, progress.md, the new test, index.json) to `main` with a short message, and push. The live app at https://hexis110.github.io/p2-english-practice/ updates within a few minutes.
+Commit everything (results `.md` and `.json` files, progress.md, the new test, index.json) to `main` with a short message, and push. The live app at https://hexis110.github.io/p2-english-practice/ updates within a few minutes.
 
 ## 7. Report (your final message)
 
