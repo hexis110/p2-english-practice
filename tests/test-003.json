@@ -1,0 +1,300 @@
+{
+ "id": "test-003",
+ "title": "Practice Test 3",
+ "created": "2026-12-12",
+ "minutes": 45,
+ "focus": [
+  "Verb forms: irregular past tense and has/had + past participle (taught, eaten, seen)",
+  "Similes and collective nouns",
+  "Word order: What a …! and How …! exclamations, using every tile once",
+  "Copying accurately when combining (no added or missing words)",
+  "Prepositions: around, through, along, towards, beside, above",
+  "Combining: Although, so, After (fronted clause + comma)",
+  "Editing: a/an, irregular plurals, British spelling, speech punctuation",
+  "New: reflexive pronouns, homophones, opposites",
+  "Comprehension (a little harder): inference and four-step sequencing"
+ ],
+ "sections": [
+  {
+   "id": "A",
+   "title": "Grammar MCQ",
+   "type": "mcq",
+   "inst": "Choose the most suitable answer.",
+   "items": [
+    {
+     "n": 1,
+     "skill": "Irregular past tense (teach → taught)",
+     "q": "Last term, Mr Goh ____ our class how to fold paper cranes.",
+     "o": ["teached", "taught", "teaches", "thought"],
+     "a": 1
+    },
+    {
+     "n": 2,
+     "skill": "Verb forms: has + past participle (eaten)",
+     "q": "Wei Ming has already ____ his lunch, so he is not hungry now.",
+     "o": ["ate", "eat", "eaten", "eight"],
+     "a": 2
+    },
+    {
+     "n": 3,
+     "skill": "Reflexive pronouns",
+     "q": "Nobody helped the twins. They made the birthday card all by ____.",
+     "o": ["themselves", "theirselves", "himself", "them"],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Vocabulary MCQ",
+   "type": "mcq",
+   "inst": "Choose the most suitable answer.",
+   "items": [
+    {
+     "n": 4,
+     "skill": "Similes (as … as a …)",
+     "q": "In the story, the old tortoise knew the answer to every riddle. It was as wise as an ____.",
+     "o": ["eagle", "eel", "owl", "ant"],
+     "a": 2
+    },
+    {
+     "n": 5,
+     "skill": "Collective nouns",
+     "q": "On the farm, we watched a ____ of cows eating grass in the field.",
+     "o": ["school", "herd", "flock", "bunch"],
+     "a": 1
+    },
+    {
+     "n": 6,
+     "skill": "Homophones (write / right)",
+     "q": "Please ____ your name and class at the top of the page.",
+     "o": ["right", "write", "white", "ride"],
+     "a": 1
+    },
+    {
+     "n": 7,
+     "skill": "Opposites",
+     "q": "The red box was full of books, but the blue box was so ____ that Siti could carry it with one hand.",
+     "o": ["bright", "strong", "light", "heavy"],
+     "a": 2
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Grammar Cloze",
+   "type": "cloze",
+   "inst": "Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.",
+   "tip": "Tip from your teacher: ask \"Where?\" or \"Which way?\" to choose the word. Around means in a circle. Through means in one side and out of the other.",
+   "skill": "Prepositions of place & direction",
+   "box": ["above", "along", "around", "beside", "between", "through", "towards", "under"],
+   "text": [
+    "On Sunday morning, Arif and his dad went cycling. First, they rode {8} a long, straight path by the canal. Soon they came to a dark tunnel. They rode {9} it and came out into the sunshine at the other end.",
+    "At the park, they cycled all the way {10} the big lake three times, back to where they had started. Then Dad parked the bicycles {11} a bench, and they sat down to rest.",
+    "A friendly puppy came running {12} them, wagging its tail. Arif laughed and looked up. Colourful kites were flying high {13} the trees."
+   ],
+   "ans": {
+    "8": "along",
+    "9": "through",
+    "10": "around",
+    "11": "beside",
+    "12": "towards",
+    "13": "above"
+   }
+  },
+  {
+   "id": "D",
+   "title": "Vocabulary Cloze",
+   "type": "cloze",
+   "inst": "Fill in each blank with a word from the box. Each word can only be used once. Two words will be left over.",
+   "skill": "Vocabulary in context",
+   "box": ["common", "shelter", "allow", "observe", "rare", "forget", "spotted"],
+   "text": [
+    "Otters are playful animals that live near rivers and the sea. About thirty years ago, otters were {14} in Singapore, and few people ever saw one. Today, families of otters are often {15} swimming at Marina Bay and Bishan Park.",
+    "Otters make their homes in holes in the riverbank. These homes give the baby otters {16} from the rain. Park rangers do not {17} people to feed the otters or to go too near them. Instead, visitors should {18} them quietly from far away."
+   ],
+   "ans": {
+    "14": "rare",
+    "15": "spotted",
+    "16": "shelter",
+    "17": "allow",
+    "18": "observe"
+   }
+  },
+  {
+   "id": "E",
+   "title": "Word Order",
+   "type": "order",
+   "inst": "Tap the words in the right order to make a sentence, a question or an exclamation. Then check: does it begin with a capital letter and end with a full stop (.), question mark (?) or exclamation mark (!)?",
+   "tip": "Use every word tile once, and only once. Sentences that start with What a … or How … to show surprise end with an exclamation mark (!).",
+   "items": [
+    {
+     "n": 19,
+     "skill": "Word order: What a …! exclamation",
+     "tiles": ["mess", "you", "what", "made", "big", "a"],
+     "acc": [
+      "What a big mess you made!"
+     ]
+    },
+    {
+     "n": 20,
+     "skill": "Word order: How …! exclamation",
+     "tiles": ["the", "how", "are", "beautiful", "fireworks"],
+     "acc": [
+      "How beautiful the fireworks are!",
+      "How beautiful are the fireworks?"
+     ]
+    },
+    {
+     "n": 21,
+     "skill": "Word order: question with did",
+     "tiles": ["the", "morning", "you", "feed", "did", "this", "goldfish"],
+     "acc": [
+      "Did you feed the goldfish this morning?",
+      "This morning, did you feed the goldfish?",
+      "This morning did you feed the goldfish?"
+     ]
+    },
+    {
+     "n": 22,
+     "skill": "Word order: Although + every tile once",
+     "tiles": ["was", "late", "the", "although", "still", "it", "shop", "open", "was"],
+     "acc": [
+      "Although it was late, the shop was still open.",
+      "Although it was late the shop was still open.",
+      "The shop was still open although it was late."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "title": "Sentence Combining",
+   "type": "combine",
+   "inst": "Rewrite these sentences using the word given. Your answer must be in ONE sentence.",
+   "tip": "Copy every word carefully. Do not add or leave out words. If your sentence starts with Although or After, put a comma after the first part.",
+   "items": [
+    {
+     "n": 23,
+     "skill": "Combining: Although (fronted clause + comma)",
+     "q": "The sun was shining. It was very windy at the beach.",
+     "parts": ["Although", 0],
+     "acc": [
+      "Although the sun was shining, it was very windy at the beach."
+     ]
+    },
+    {
+     "n": 24,
+     "skill": "Combining: so (result)",
+     "q": "It was raining heavily. We stayed indoors and played board games.",
+     "parts": [0, "so", 1],
+     "acc": [
+      "It was raining heavily, so we stayed indoors and played board games.",
+      "It was raining heavily so we stayed indoors and played board games."
+     ]
+    },
+    {
+     "n": 25,
+     "skill": "Combining: After (fronted clause + comma)",
+     "q": "Mum finished cooking. Then she called us for dinner.",
+     "parts": ["After", 0],
+     "acc": [
+      "After Mum finished cooking, she called us for dinner.",
+      "After Mum had finished cooking, she called us for dinner.",
+      "After finishing cooking, Mum called us for dinner."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "title": "Editing",
+   "type": "edit",
+   "inst": "Each underlined word has a spelling or grammar mistake. A wrong or missing punctuation mark is shown by a circle. Write the correct word or punctuation mark in the box.",
+   "tip": "Tip from your teacher: sound out each part of the word for spelling. Take your time on this section and read each sentence again after you write your answer.",
+   "text": [
+    "During the school holidays, Kavya and her brother visited the Science Centre. Kavya carried [[26|a]] umbrella because the sky was grey.",
+    "A friendly guide [[27|teached]] them how to make giant bubbles. Many [[28|childs]] crowded around to watch. Kavya's brother had never [[29|saw]] such a big bubble before!",
+    "The bubbles shone in every [[30|colur]] of the rainbow. \"Can we make bubbles at home [[31|○]]\" asked Kavya."
+   ],
+   "ans": {
+    "26": {"a": "an", "skill": "Articles (a / an)"},
+    "27": {"a": "taught", "skill": "Irregular past tense"},
+    "28": {"a": "children", "skill": "Irregular plurals"},
+    "29": {"a": "seen", "skill": "Verb forms: had + past participle"},
+    "30": {"a": "colour", "skill": "British spelling (sound out)"},
+    "31": {"a": "?", "skill": "Punctuation (question mark in speech)"}
+   }
+  },
+  {
+   "id": "H",
+   "title": "Comprehension",
+   "type": "comp",
+   "inst": "Read the story carefully and answer the questions.",
+   "tip": "For \"which words\" questions, copy the exact words. Some answers are not written in the story. Think about the clues.",
+   "text": [
+    "On his way home from school, Ethan spotted a blue wallet lying under a bench at the void deck. He picked it up and looked inside. There was some money, a library card and a photo of an old lady with a little girl.",
+    "Ethan's friend Marcus grinned. \"Finders keepers!\" he said. Ethan shook his head. He knew that the owner must be **worried sick**. He took the wallet to the neighbourhood police centre. The officer at the counter thanked him and wrote down his name and address.",
+    "That evening, the phone at Ethan's flat rang. It was the old lady from the photo! She had searched for her wallet all afternoon. The photo inside was of her granddaughter, and it was very precious to her.",
+    "The next day, the old lady visited Ethan's flat with a box of kueh to thank him. Ethan felt warm and happy inside. Even Marcus agreed that Ethan had done the right thing."
+   ],
+   "items": [
+    {
+     "n": 32,
+     "k": "tick",
+     "skill": "Meaning of a phrase (idiom)",
+     "q": "The phrase \"worried sick\" (paragraph 2) tells us that the owner would be ____.",
+     "o": [
+      "feeling ill",
+      "very worried",
+      "a little angry"
+     ],
+     "a": 1
+    },
+    {
+     "n": 33,
+     "k": "text",
+     "skill": "Lifting an exact phrase",
+     "q": "Which two words in paragraph 2 show that Marcus thought Ethan should keep the wallet?",
+     "exp": "Finders keepers (exact two words)",
+     "auto": ["Finders keepers", "finders keepers"]
+    },
+    {
+     "n": 34,
+     "k": "text",
+     "skill": "Answering \"why\" in full",
+     "q": "Why did Ethan not keep the wallet?",
+     "lead": "Ethan did not keep the wallet because",
+     "exp": "he knew the owner must be (very) worried. Must mention the owner being worried."
+    },
+    {
+     "n": 35,
+     "k": "text",
+     "skill": "Inference (using clues)",
+     "q": "How do you think the old lady found out who had returned her wallet?",
+     "exp": "The officer (at the police centre) had written down Ethan's name and address / the police told her. Must link to the officer or police centre."
+    },
+    {
+     "n": 36,
+     "k": "text",
+     "skill": "Finding two details",
+     "q": "Besides money, name two things that were inside the wallet.",
+     "exp": "A library card AND a photo (of an old lady and a little girl / her granddaughter). Both needed for the mark."
+    },
+    {
+     "n": 37,
+     "k": "seq",
+     "skill": "Sequencing events (four steps)",
+     "q": "Write 1, 2, 3 and 4 to show the order in which these things happened.",
+     "ev": [
+      "The old lady brought Ethan a box of kueh.",
+      "The phone at Ethan's flat rang.",
+      "Ethan found a wallet under a bench.",
+      "Marcus said, \"Finders keepers!\""
+     ],
+     "a": ["4", "3", "1", "2"]
+    }
+   ]
+  }
+ ]
+}
