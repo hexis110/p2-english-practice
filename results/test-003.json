@@ -1,0 +1,22 @@
+{
+ "test": "test-003",
+ "issue": 3,
+ "date": "2026-12-16",
+ "total": 29,
+ "max": 40,
+ "sections": {"A": "2/3", "B": "3/4", "C": "3/6", "D": "3/5", "E": "4/4", "F": "4/6", "G": "4/6", "H": "6/6"},
+ "message": "Super work on word order: 4 out of 4, and you remembered 'as wise as an owl'! Next, practise words after has and had, like has eaten and had seen.",
+ "lost": {
+  "2": {"got": 0, "max": 1, "note": "After 'has', we use eaten: 'has already eaten'."},
+  "5": {"got": 0, "max": 1, "note": "A group of cows is a herd. A school is for fish."},
+  "8": {"got": 0, "max": 1, "note": "They rode next to the canal from one end to the other: along."},
+  "10": {"got": 0, "max": 1, "note": "They went in a circle round the lake and came back: around."},
+  "13": {"got": 0, "max": 1, "note": "The kites were higher than the trees: above."},
+  "14": {"got": 0, "max": 1, "note": "Few people ever saw one, so otters were rare."},
+  "15": {"got": 0, "max": 1, "note": "Spotted means seen. Otters are often seen swimming now."},
+  "24": {"got": 1, "max": 2, "note": "Good use of 'so'! Start with a capital letter and keep 'played', not 'play'."},
+  "25": {"got": 1, "max": 2, "note": "Good comma! Leave out 'then', keep 'for dinner', and write Mum with a capital M."},
+  "29": {"got": 0, "max": 1, "note": "After 'had never', we use seen: 'had never seen'."},
+  "30": {"got": 0, "max": 1, "note": "In Singapore we spell it colour, with 'our'."}
+ }
+}
