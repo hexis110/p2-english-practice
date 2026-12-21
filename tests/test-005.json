@@ -6,7 +6,7 @@
  "focus": [
   "Verb forms: simple past vs has/had + past participle (went/gone, saw/seen, taken, written) and irregular past (threw, gave)",
   "Comprehension technique: one word only, the whole reason, feeling + clue",
-  "Word order: longer 'What a …!' exclamations, every tile once",
+  "Word order: 'What a …!' exclamation, such a … that (new), every tile once",
   "Copying accurately when combining: After without 'then', keep past tense, no stray capitals",
   "British spelling (favourite, neighbour)",
   "Direct speech punctuation (comma before closing speech marks)",
@@ -262,24 +262,23 @@
     },
     {
      "n": 22,
-     "skill": "Word order: What a …! exclamation with there is (longer)",
+     "skill": "Word order: such a … that",
      "tiles": [
       "crowd",
-      "at",
-      "what",
+      "that",
+      "early",
+      "such",
       "there",
-      "beach",
-      "a",
-      "is",
+      "we",
       "big",
-      "the"
+      "was",
+      "left",
+      "a"
      ],
      "acc": [
-      "What a big crowd there is at the beach!",
-      "At the beach, what a big crowd there is!",
-      "At the beach what a big crowd there is!"
+      "There was such a big crowd that we left early."
      ],
-     "why": "Start with 'What a big crowd', add 'there is', then say where. End with an exclamation mark."
+     "why": "Start with 'There was such a big crowd'. Then use 'that' to tell what happened: we left early."
     }
    ]
   },
