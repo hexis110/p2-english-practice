@@ -1,0 +1,24 @@
+{
+ "test": "test-004",
+ "issue": 4,
+ "date": "2026-12-20",
+ "total": 27,
+ "max": 40,
+ "sections": {"A": "3/3", "B": "4/4", "C": "5/6", "D": "5/5", "E": "2/4", "F": "4/6", "G": "2/6", "H": "2/6"},
+ "message": "Well done! You got along, around and above right this time, and all your vocabulary answers were correct. Next, practise giving the whole answer in the story questions.",
+ "lost": {
+  "12": {"got": 0, "max": 1, "note": "The crab went inside its hole, so we say into."},
+  "20": {"got": 0, "max": 1, "note": "Start with 'What a long queue', then add 'there is at the stall!' Always have a try!"},
+  "22": {"got": 0, "max": 1, "note": "So close! You used 'could' twice and missed 'it': because it had rained."},
+  "23": {"got": 1, "max": 2, "note": "Good start with After! Keep 'brushed', leave out 'then', and put a comma after 'teeth'."},
+  "25": {"got": 1, "max": 2, "note": "Great joining, every word is there! Curry is not a name, so use a small c."},
+  "26": {"got": 0, "max": 1, "note": "After 'had', we use forgotten: 'had forgotten'."},
+  "27": {"got": 0, "max": 1, "note": "It happened last Sunday, so throw changes to threw."},
+  "30": {"got": 0, "max": 1, "note": "Grandma waved to a person: her neighbour. Remember the 'our'."},
+  "31": {"got": 0, "max": 1, "note": "'Said Dad' comes next, so use a comma before the closing speech marks."},
+  "32": {"got": 0, "max": 1, "note": "She held on to a pole, so she did not fall. She moved from side to side."},
+  "33": {"got": 0, "max": 1, "note": "You found the right place! The question asks for one word only: packed."},
+  "34": {"got": 0, "max": 1, "note": "Tell us why she needed the seat: she was carrying a baby and a heavy bag."},
+  "36": {"got": 0, "max": 1, "note": "Lovely clue! Add the feeling too: she felt happy because she grinned."}
+ }
+}
