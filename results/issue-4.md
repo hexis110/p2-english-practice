@@ -2,7 +2,7 @@
 
 - **Test:** test-004 (Practice Test 4)
 - **Date:** 2026-12-20
-- **Time used:** 53 minutes (the test is set for 45)
+- **Time used:** 53 minutes on the app clock, including a food break (confirmed by the parent)
 - **Total:** **27 / 40** (test-003 29/40, so −2)
 - App auto-mark was 23/29 objective; agent re-marked everything.
 
@@ -54,4 +54,4 @@ Big improvements: *around*, *along* and *above* all right after being wrong last
 
 ## Time
 
-The app recorded 32 of the 53 minutes on word order, with one question there left blank. She may have been stuck on Q20 or taken a break with the test open; the data cannot tell which. The other seven sections took 21 minutes. Editing (3 minutes) and combining (4 minutes) still look quick for the number of checking slips.
+The app recorded 32 of the 53 minutes on word order, with one question there left blank. The parent confirmed she took a food break with the test open, so this is not a sign of difficulty or slow work. Q20 may simply have been missed around the break. The other seven sections took 21 minutes. Editing (3 minutes) and combining (4 minutes) still look quick for the number of checking slips.
