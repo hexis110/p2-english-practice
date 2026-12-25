@@ -1,0 +1,24 @@
+{
+ "test": "test-005",
+ "issue": 5,
+ "date": "2026-12-25",
+ "total": 26,
+ "max": 40,
+ "sections": {"A": "3/3", "B": "4/4", "C": "3/6", "D": "5/5", "E": "1/4", "F": "4/6", "G": "2/6", "H": "4/6"},
+ "message": "Super work! You left out 'then' after After, and your vocabulary answers were all right. Next, always look for has or had before you choose a verb.",
+ "lost": {
+  "9": {"got": 0, "max": 1, "note": "'Had never' comes before it, so use seen: had never seen."},
+  "10": {"got": 0, "max": 1, "note": "There is no has or had here, so use saw."},
+  "13": {"got": 0, "max": 1, "note": "'Has' comes before it, so use written: has written."},
+  "19": {"got": 0, "max": 1, "note": "Start with 'What a beautiful song', then 'the choir sang!' Always have a try!"},
+  "21": {"got": 0, "max": 1, "note": "Who did it? The shop had sold all the bread. Then: before we arrived."},
+  "22": {"got": 0, "max": 1, "note": "Try: There was such a big crowd, then that we left early."},
+  "25": {"got": 0, "max": 2, "note": "Change 'very long' to 'so long', then add 'that we decided to eat somewhere else'."},
+  "26": {"got": 0, "max": 1, "note": "After 'had', take changes to taken: had taken his camera."},
+  "27": {"got": 0, "max": 1, "note": "It happened last Thursday, so give changes to gave."},
+  "29": {"got": 0, "max": 1, "note": "So close! You got the 'our'. Add an e at the end: favourite."},
+  "30": {"got": 0, "max": 1, "note": "'The farmer said' comes next, so use a comma before the speech marks."},
+  "35": {"got": 0, "max": 1, "note": "A sigh shows she was sad. Her friends had plants but her seed had not grown."},
+  "36": {"got": 0, "max": 1, "note": "Happy is right! Add the clue too: she jumped up and down."}
+ }
+}

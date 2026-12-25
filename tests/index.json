@@ -1,5 +1,5 @@
 {
- "latest": "test-005.json",
+ "latest": "test-006.json",
  "tests": [
   {
    "file": "test-001.json",
@@ -30,6 +30,12 @@
    "id": "test-005",
    "title": "Practice Test 5",
    "created": "2026-12-21"
+  },
+  {
+   "file": "test-006.json",
+   "id": "test-006",
+   "title": "Practice Test 6",
+   "created": "2026-12-25"
   }
  ]
 }
