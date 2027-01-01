@@ -7,6 +7,8 @@ A Primary 2 English practice test (40 marks, 45 minutes) that runs in the browse
 
 Live: https://hexis110.github.io/p2-english-practice/
 
+Also here: **P3 Arcade** (times tables Learn mode, Times Tables Rush, Science Sort) at https://hexis110.github.io/p2-english-practice/arcade/. It is a separate single-page app in `arcade/index.html` and keeps its progress in the browser on the device being used.
+
 ## How it works
 
 - `tests/` holds one JSON file per test. `tests/index.json` names the latest test, and the app always loads that one.

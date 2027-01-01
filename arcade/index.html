@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My P3 Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, encouraging, made for an 8-year-old; big taps, short words.
+   IDEA: a sticker-style arcade: chunky cabinets with thick outlines and offset shadows.
+   PICTURE: Pip the robot guide in the header; the game board itself fills the screen.
+   COLOUR and TYPE: sunshine yellow ground, white cabinets, coral + bright blue; Baloo 2 + Nunito.
+   LAYOUT: one centred column up to 880px; cabinets side by side, stacked on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd23f,#1c1830);--panel:light-dark(#ffffff,#2a2545);--ink:light-dark(#1c1830,#f7f3ff);
+--soft:light-dark(#5b5670,#bdb6d6);--line:light-dark(#1c1830,#0b0916);--coral:#ff5d4a;--blue:#2f6bff;
+--good:light-dark(#16904c,#3ddc84);--bad:light-dark(#d42f25,#ff7a6e);--chip:light-dark(#fff3c4,#3a3460)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:28px}h3{font-size:21px}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 48px}
+.top{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.top svg{width:clamp(86px,16vw,124px);height:auto;flex:none}
+.top p{margin:6px 0 0;color:var(--soft);font-weight:700}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.bob,.shake{animation:none!important}}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--line);padding:clamp(16px,3vw,28px)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:14px}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.btn{background:var(--coral);color:#fff;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);font-weight:800;padding:10px 22px;font-size:18px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.alt{background:var(--panel);color:var(--ink)}.btn.blue{background:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:460px;margin:14px 0}
+.grid div{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font-weight:800;font-size:clamp(11px,2.6vw,15px);border:2px solid var(--line)}
+.grid .h{border:0;background:none;color:var(--soft)}
+.b0{background:var(--chip);color:var(--soft)}.b1{background:var(--coral);color:#fff}.b2{background:#ffd23f;color:#1c1830}.b3{background:var(--good);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;font-weight:700}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--line);vertical-align:-2px;margin-right:5px}
+.intro{background:var(--chip);border:3px solid var(--line);border-radius:18px;padding:16px 18px;text-align:center;margin-bottom:14px}
+.intro b{display:block;font-family:"Baloo 2",sans-serif;font-size:26px}
+.hint{text-align:center;color:var(--soft);min-height:26px;font-weight:700;margin-bottom:8px}
+.cab{text-align:left;display:grid;gap:10px;align-content:start;background:var(--panel);border:3px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--line);padding:22px}
+.cab:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--line)}
+.cab .art{height:120px;border-radius:14px;border:3px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.cab .art svg{width:100%;height:100%}
+.cab p{margin:0;color:var(--soft)}
+.tag{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px;justify-self:start}
+.home-foot{margin-top:26px;display:flex;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px}
+.chip{min-width:56px;border:3px solid var(--line);background:var(--panel);font-weight:800;font-size:20px;padding:6px 12px}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.hud{display:flex;justify-content:space-between;gap:10px;font-weight:800;flex-wrap:wrap}
+.bar{height:18px;border:3px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 18px;background:var(--chip)}
+.bar i{display:block;height:100%;background:var(--good);transition:width .1s linear}
+.bar.low i{background:var(--bad)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots b{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--chip)}
+.dots b.on{background:var(--good)}
+.q{text-align:center;font-size:clamp(48px,12vw,88px);font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1}
+.ans{margin:10px auto 6px;max-width:260px;text-align:center;font-size:44px;font-weight:800;border:3px solid var(--line);border-radius:16px;min-height:72px;line-height:66px;background:var(--chip)}
+.fb{text-align:center;min-height:30px;font-weight:800;margin:6px 0 12px}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:340px;margin:0 auto}
+.pad button{min-height:62px;font-size:28px;font-weight:800;border:3px solid var(--line);background:var(--panel);box-shadow:3px 3px 0 var(--line)}
+.pad button:active{transform:translate(2px,2px);box-shadow:none}
+.pad .ok{background:var(--good);color:#fff}.pad .del{font-size:20px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.mode{text-align:left;border:3px solid var(--line);background:var(--panel);box-shadow:4px 4px 0 var(--line);padding:14px 16px;border-radius:18px}
+.mode b{display:block;font-size:19px}.mode span{color:var(--soft);font-size:15px}
+.item{text-align:center;margin:8px 0 18px}
+.item .big{font-size:clamp(34px,8vw,56px);display:inline-block;background:var(--chip);border:3px solid var(--line);border-radius:18px;padding:14px 26px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.bin{border:3px solid var(--line);font-weight:800;font-size:19px;padding:14px 10px;background:var(--panel);box-shadow:3px 3px 0 var(--line);min-height:64px}
+.bin.right{background:var(--good);color:#fff}.bin.wrong{background:var(--bad);color:#fff}
+.why{margin:14px 0 0;text-align:center;font-size:17px}
+.seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px;min-height:52px}
+.seq span{border:3px dashed var(--soft);border-radius:14px;padding:8px 14px;font-weight:800;min-width:90px;text-align:center}
+.seq span.done{border-style:solid;border-color:var(--line);background:var(--good);color:#fff}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.end{text-align:center;display:grid;gap:12px;justify-items:center}
+.end .big{font-size:clamp(40px,9vw,64px)}
+.stars{font-size:40px;letter-spacing:6px;color:var(--coral)}
+.back{background:none;border:0;font-weight:800;text-decoration:underline;padding:0 4px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:2px solid var(--chip);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.tricky{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.tricky span{background:var(--chip);border-radius:12px;padding:6px 12px;font-weight:800;white-space:nowrap}
+.note{color:var(--soft);font-size:14px}
+.sec{margin-top:22px}
+@media(max-width:600px){.cabs,.modes{grid-template-columns:minmax(0,1fr)}.top{gap:12px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--chip)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<svg viewBox="0 0 120 130" aria-hidden="true"><g class="bob">
+<ellipse cx="60" cy="124" rx="34" ry="5" fill="#000" opacity=".18"/>
+<line x1="60" y1="10" x2="60" y2="26" stroke="#1c1830" stroke-width="4"/><circle cx="60" cy="9" r="7" fill="#2f6bff" stroke="#1c1830" stroke-width="3"/>
+<rect x="18" y="26" width="84" height="66" rx="22" fill="#ff5d4a" stroke="#1c1830" stroke-width="4"/>
+<rect x="30" y="38" width="60" height="38" rx="12" fill="#1c1830"/>
+<circle cx="47" cy="55" r="7" fill="#ffd23f"/><circle cx="73" cy="55" r="7" fill="#ffd23f"/>
+<path d="M50 67 q10 7 20 0" stroke="#ffd23f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="30" y="31" width="30" height="6" rx="3" fill="#fff" opacity=".45"/>
+<rect x="36" y="92" width="48" height="24" rx="10" fill="#2f6bff" stroke="#1c1830" stroke-width="4"/>
+<rect x="6" y="50" width="14" height="26" rx="7" fill="#ff5d4a" stroke="#1c1830" stroke-width="4"/><rect x="100" y="50" width="14" height="26" rx="7" fill="#ff5d4a" stroke="#1c1830" stroke-width="4"/>
+</g></svg>
+<div><h1>My P3 Arcade</h1><p id="hello">Hi! I'm Pip. Pick a game.</p></div>
+</header>
+
+<main>
+<section id="home">
+<div class="cabs">
+<button class="cab" data-go="learn">
+<div class="art" style="background:#ff5d4a"><svg viewBox="0 0 300 120"><rect x="64" y="26" width="110" height="72" rx="12" fill="#fff" stroke="#1c1830" stroke-width="4" transform="rotate(-8 119 62)"/><rect x="120" y="22" width="110" height="72" rx="12" fill="#ffd23f" stroke="#1c1830" stroke-width="4"/><text x="175" y="70" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="34" fill="#1c1830">4 × 7</text></svg></div>
+<h2>Times Tables Learn</h2><p>No timer. Learn 3 facts at a time, with a trick for each one.</p><span class="tag" id="lnBest">Start with a quick check</span>
+</button>
+<button class="cab" data-go="tt">
+<div class="art" style="background:#2f6bff"><svg viewBox="0 0 300 120"><text x="150" y="82" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="64" fill="#fff">7 × 8 = ?</text><circle cx="262" cy="30" r="16" fill="#ffd23f" stroke="#1c1830" stroke-width="3"/><path d="M262 20v10l7 5" stroke="#1c1830" stroke-width="3" fill="none"/></svg></div>
+<h2>Times Tables Rush</h2><p>Answer 10 before the clock runs out. Clear all 5 stages!</p><span class="tag" id="ttBest">Best: not played yet</span>
+</button>
+<button class="cab" data-go="sci">
+<div class="art" style="background:#16904c"><svg viewBox="0 0 300 120"><path d="M70 100 V40 M70 60 q-24-4-28-26 q24 0 28 26 M70 50 q22-6 30-28 q-26 2-30 28" stroke="#fff" stroke-width="5" fill="#7ee2a8"/><path d="M150 30 v28 a26 26 0 1 0 0.1 0" fill="none"/><path d="M140 24h22 M146 24v30 l-22 42 q-3 8 6 8h46 q9 0 6-8 l-22-42v-30" stroke="#fff" stroke-width="5" fill="#ffd23f" stroke-linejoin="round"/><path d="M230 40 h22 a10 10 0 0 1 0 40 h-22" stroke="#ff5d4a" stroke-width="14" fill="none"/><path d="M230 40v40" stroke="#fff" stroke-width="2"/></svg></div>
+<h2>Science Sort</h2><p>Living things, kinds of living things, magnets, materials and life cycles.</p><span class="tag" id="sciBest">5 games inside</span>
+</button>
+</div>
+<div class="home-foot"><button class="btn alt" data-go="hist">My scores</button></div>
+</section>
+
+<section id="learn" hidden>
+<div class="card">
+<div id="lnHome">
+<button class="back" data-go="home">Back</button>
+<h2 style="margin-top:8px">Times Tables Learn</h2>
+<p id="lnMsg"></p>
+<div class="row"><button class="btn" id="lnGo">Start</button><span class="note" id="lnStreak"></span></div>
+<div class="sec"><h3>My times tables</h3>
+<div class="grid" id="lnGrid"></div>
+<div class="legend"><span><i class="b3"></i>Know it</span><span><i class="b2"></i>Getting there</span><span><i class="b1"></i>Learning now</span><span><i class="b0"></i>Not yet</span></div></div>
+<div class="sec row"><button class="back" id="lnRecheck">Redo the check</button><button class="back" id="lnUnlock">Unlock 6 to 9 now</button></div>
+<p class="note">For parents: 5 to 10 minutes a day works best. A fact counts as known when she answers within 4 seconds without a hint. Known facts come back every few days so they stay fresh.</p>
+</div>
+<div id="lnPlay" hidden>
+<div class="hud"><span id="lnTitle">Quick check</span><span id="lnProg"></span></div>
+<div class="bar"><i id="lnFill" style="width:0%;background:var(--blue)"></i></div>
+<div id="lnIntro"></div>
+<div class="q" id="lnQ"></div>
+<div class="ans" id="lnAns" aria-live="polite"></div>
+<div class="fb" id="lnFb" aria-live="polite"></div>
+<div class="hint" id="lnHint"></div>
+<div class="pad" id="lnPad"></div>
+<div class="row" style="justify-content:center;margin-top:16px"><button class="btn alt" id="lnHelp">Need a hint?</button><button class="btn alt" id="lnDunno">I don't know yet</button></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="back" id="lnQuit">Stop for now</button></div>
+</div>
+<div id="lnEnd" class="end" hidden></div>
+</div>
+</section>
+
+<section id="tt" hidden>
+<div class="card">
+<div id="ttSetup">
+<button class="back" data-go="home">Back</button>
+<h2 style="margin-top:8px">Times Tables Rush</h2>
+<p>Pick the times tables to practise. P3 focuses on 6, 7, 8 and 9.</p>
+<div class="chips" id="chips"></div>
+<p class="note">Each stage: get 10 right. Stage times: 60, 50, 45, 40 and 35 seconds. Type with the keyboard or tap the buttons.</p>
+<button class="btn" id="ttStart">Start</button>
+</div>
+<div id="ttPlay" hidden>
+<div class="hud"><span id="ttStage">Stage 1 of 5</span><span id="ttTime">60s</span></div>
+<div class="bar" id="ttBar"><i id="ttFill" style="width:100%"></i></div>
+<div class="dots" id="ttDots"></div>
+<div class="q" id="ttQ" style="margin-top:16px">7 × 8</div>
+<div class="ans" id="ttAns" aria-live="polite"></div>
+<div class="fb" id="ttFb" aria-live="polite"></div>
+<div class="pad" id="pad"></div>
+<div class="row" style="justify-content:center;margin-top:16px"><button class="back" id="ttQuit">Stop game</button></div>
+</div>
+<div id="ttEnd" class="end" hidden></div>
+</div>
+</section>
+
+<section id="sci" hidden>
+<div class="card">
+<div id="sciMenu">
+<button class="back" data-go="home">Back</button>
+<h2 style="margin-top:8px">Science Sort</h2>
+<p>Choose a game. Every answer comes with a reason, so read it!</p>
+<div class="modes" id="modes"></div>
+</div>
+<div id="sciPlay" hidden>
+<div class="hud"><span id="sciTitle"></span><span id="sciProg"></span></div>
+<div class="bar"><i id="sciFill" style="width:0%;background:var(--blue)"></i></div>
+<div id="sciBoard"></div>
+<div class="row" style="justify-content:center;margin-top:18px"><button class="btn blue" id="sciNext" hidden>Next</button><button class="back" id="sciQuit">Stop game</button></div>
+</div>
+<div id="sciEnd" class="end" hidden></div>
+</div>
+</section>
+
+<section id="hist" hidden>
+<div class="card">
+<button class="back" data-go="home">Back</button>
+<h2 style="margin-top:8px">My scores</h2>
+<div class="sec"><h3>Tricky times tables</h3><p class="note">The facts missed most often. Practise these!</p><div class="tricky" id="tricky"></div></div>
+<div class="sec"><h3>Past games</h3><div id="histBody"></div></div>
+<div class="sec row"><button class="btn alt" id="clear">Clear all scores</button><span class="note">Scores are kept on this device only.</span></div>
+</div>
+</section>
+</main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('p3arcade.'+k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('p3arcade.'+k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let ac=null;
+const beep=(f,d=.12)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const views=['home','learn','tt','sci','hist'];
+const show=id=>{views.forEach(v=>$('#'+v).hidden=v!==id);if(id==='home')renderHome();if(id==='hist')renderHist();if(id==='tt')ttSetupView();if(id==='sci')sciMenuView();if(id==='learn')lnHomeView();window.scrollTo(0,0)};
+const makePad=(el,fn)=>{el.innerHTML=['1','2','3','4','5','6','7','8','9','Del','0','OK'].map(k=>`<button data-k="${k}" class="${k==='OK'?'ok':k==='Del'?'del':''}" aria-label="${k==='Del'?'Delete':k}">${k}</button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)})};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){stopTimer();show(g.dataset.go)}});
+const addHist=r=>{const h=load('history',[]);h.unshift({t:Date.now(),...r});save('history',h.slice(0,200))};
+
+function renderHome(){
+  const b=load('ttBest',0);$('#ttBest').textContent=b?(b>5?'Best: all 5 stages cleared!':'Best: reached stage '+b):'Best: not played yet';
+  const L=load('learn',null);if(L&&L.facts){const k=FACTS.filter(f=>(L.facts[f.id]||{}).box===3).length;$('#lnBest').textContent=`Know it: ${k} of ${FACTS.length}`}
+  const n=load('history',[]).length;$('#hello').textContent=n?`Welcome back! You've played ${n} game${n>1?'s':''}.`:"Hi! I'm Pip. Pick a game.";
+}
+
+/* ---------- Times Tables Rush ---------- */
+const STAGES=[60,50,45,40,35],NEED=10;
+let tables=load('tables',[6,7,8,9]),T=null,timer=null;
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function ttSetupView(){
+  $('#ttSetup').hidden=false;$('#ttPlay').hidden=true;$('#ttEnd').hidden=true;
+  $('#chips').innerHTML=[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button class="chip" data-t="${n}" aria-pressed="${tables.includes(n)}">${n}</button>`).join('');
+}
+$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const n=+c.dataset.t;
+  tables=tables.includes(n)?tables.filter(x=>x!==n):[...tables,n].sort((a,b)=>a-b);if(!tables.length)tables=[n];save('tables',tables);ttSetupView()});
+makePad($('#pad'),k=>key(k));
+document.addEventListener('keydown',e=>{
+  const fn=!$('#tt').hidden&&!$('#ttPlay').hidden?key:!$('#learn').hidden&&!$('#lnPlay').hidden?lnKey:null;if(!fn)return;
+  if(/^[0-9]$/.test(e.key))fn(e.key);else if(e.key==='Backspace')fn('Del');else if(e.key==='Enter')fn('OK');else return;e.preventDefault()});
+$('#ttStart').addEventListener('click',()=>{T={stage:0,c:0,w:0,tc:0,tw:0,input:'',q:null,last:''};beep(660);startStage()});
+$('#ttQuit').addEventListener('click',()=>ttFinish(false,true));
+function startStage(){
+  T.c=0;T.input='';T.end=Date.now()+STAGES[T.stage]*1000;
+  $('#ttSetup').hidden=true;$('#ttEnd').hidden=true;$('#ttPlay').hidden=false;$('#ttFb').textContent='';$('#ttFb').className='fb';
+  newQ();ttRender();stopTimer();timer=setInterval(tick,100);
+}
+function newQ(){let a,b,k;do{a=tables[Math.floor(Math.random()*tables.length)];b=1+Math.floor(Math.random()*12);k=a+'×'+b}while(k===T.last);T.last=k;T.q={a,b};T.input=''}
+function tick(){
+  const left=Math.max(0,T.end-Date.now()),tot=STAGES[T.stage]*1000;
+  $('#ttFill').style.width=(left/tot*100)+'%';$('#ttBar').classList.toggle('low',left<10000);$('#ttTime').textContent=Math.ceil(left/1000)+'s';
+  if(left<=0)ttFinish(false);
+}
+function ttRender(){
+  $('#ttStage').textContent=`Stage ${T.stage+1} of 5`;$('#ttQ').textContent=`${T.q.a} × ${T.q.b}`;$('#ttAns').textContent=T.input;
+  $('#ttDots').innerHTML=Array.from({length:NEED},(_,i)=>`<b class="${i<T.c?'on':''}"></b>`).join('');
+}
+function key(k){
+  if(!T||$('#ttPlay').hidden)return;
+  if(k==='Del'){T.input=T.input.slice(0,-1)}
+  else if(k==='OK'){
+    if(!T.input)return;const {a,b}=T.q,right=a*b;
+    if(+T.input===right){T.c++;T.tc++;beep(880);$('#ttFb').className='fb good';$('#ttFb').textContent=['Great!','Yes!','Correct!','Super!'][T.c%4];
+      if(T.c>=NEED){stopTimer();beep(1046,.3);if(T.stage===4)return ttFinish(true);return stageClear()}}
+    else{T.w++;T.tw++;beep(200,.25);const m=load('missed',{}),f=`${a} × ${b}`;m[f]=(m[f]||0)+1;save('missed',m);
+      $('#ttFb').className='fb bad';$('#ttFb').textContent=`Oops: ${a} × ${b} = ${right}`;const el=$('#ttAns');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+    newQ();
+  }
+  else if(T.input.length<3){T.input+=k}
+  ttRender();
+}
+function stageClear(){
+  $('#ttPlay').hidden=true;const e=$('#ttEnd');e.hidden=false;
+  e.innerHTML=`<div class="stars">${'★'.repeat(T.stage+1)}${'☆'.repeat(4-T.stage)}</div><div class="big">Stage ${T.stage+1} cleared!</div><p>Next stage is faster: ${STAGES[T.stage+1]} seconds.</p><button class="btn" id="nextStage">Go to stage ${T.stage+2}</button>`;
+  $('#nextStage').addEventListener('click',()=>{T.stage++;startStage()});$('#nextStage').focus();
+}
+function ttFinish(won,quit){
+  stopTimer();if(!T)return;
+  const reached=won?6:T.stage+1;if(reached>load('ttBest',0))save('ttBest',reached);
+  addHist({g:'Times tables',m:'Tables '+tables.join(', '),r:won?'All 5 stages cleared!':(quit?'Stopped at':'Time up at')+' stage '+(T.stage+1),s:`${T.tc} right, ${T.tw} wrong`});
+  $('#ttPlay').hidden=true;const e=$('#ttEnd');e.hidden=false;
+  e.innerHTML=`<div class="stars">${'★'.repeat(won?5:T.stage)}${'☆'.repeat(won?0:5-T.stage)}</div><div class="big">${won?'Champion!':quit?'Good practice!':"Time's up!"}</div><p>${won?'You cleared all 5 stages!':'You reached stage '+(T.stage+1)+'.'} ${T.tc} right, ${T.tw} wrong.</p><div class="row" style="justify-content:center"><button class="btn" id="again">Play again</button><button class="btn alt" data-go="home">Home</button></div>`;
+  $('#again').addEventListener('click',()=>$('#ttStart').click());T=null;
+}
+
+/* ---------- Science Sort ---------- */
+const MODES=[
+{id:'living',name:'Living or non-living?',sub:'Does it grow, need food, air and water, and reproduce?',bins:['Living','Non-living'],items:[
+['Cat',0,'It breathes, eats, grows and has young.'],['Rock',1,'It does not need food, air or water, and it never grows.'],
+['Sunflower',0,'Plants are living: they grow, need water and make seeds.'],['Mushroom',0,'A mushroom is a fungus. Fungi are living things.'],
+['Toy robot',1,'It can move, but it does not grow or reproduce.'],['Cloud',1,'A cloud can change size, but it is only tiny drops of water.'],
+['Earthworm',0,'It needs food, air and water, and it grows.'],['Plastic bottle',1,'It was made in a factory and does not grow.'],
+['Fern',0,'Ferns are plants. They grow and reproduce using spores.'],['Fire',1,'Fire seems to grow, but it cannot reproduce or respond like living things.'],
+['Mould on bread',0,'Mould is a fungus. It grows by feeding on the bread.'],['Chair',1,'It does not need food, air or water.'],
+['Mosquito',0,'It feeds, grows and lays eggs.'],['Water',1,'Living things need water, but water itself is not alive.'],
+['Mango tree',0,'It grows, needs water and sunlight, and makes fruits with seeds.'],['Car',1,'A car moves, but only with fuel and a driver. It does not grow.']]},
+{id:'kinds',name:'Plant, animal, fungus or bacteria?',sub:'Sort living things into their groups.',bins:['Plant','Animal','Fungus','Bacteria'],items:[
+['Hibiscus',0,'Plants make their own food using sunlight.'],['Moss',0,'Moss is a small plant that grows in damp places.'],
+['Rice plant',0,'It is a plant. It makes its own food and produces rice grains.'],['Pitcher plant',0,'It traps insects, but it is still a plant: it makes its own food.'],
+['Spider',1,'Animals must find food. A spider catches insects.'],['Snail',1,'A snail is an animal that eats plants.'],
+['Goldfish',1,'Fish are animals. They get food by eating.'],['Coral',1,'Coral looks like a plant, but it is made of tiny animals.'],
+['Frog',1,'Frogs are animals. They eat insects.'],['Bread mould',2,'Fungi cannot make their own food. Mould feeds on the bread.'],
+['Mushroom',2,'Mushrooms are fungi. They feed on dead or decaying things.'],['Yeast',2,'Yeast is a tiny fungus used to make bread rise.'],
+['Bracket fungus on a tree',2,'It grows on dead wood and feeds on it.'],['Bacteria in yoghurt',3,'Some bacteria are useful: they help turn milk into yoghurt.'],
+['Bacteria that cause tooth decay',3,'They are too tiny to see. That is why we brush our teeth!']]},
+{id:'magnets',name:'Magnetic or not?',sub:'Will a magnet attract it?',bins:['Magnetic','Non-magnetic'],items:[
+['Iron nail',0,'Iron is a magnetic material.'],['Steel paper clip',0,'Steel is made mostly of iron, so a magnet attracts it.'],
+['Iron filings',0,'Iron filings are tiny bits of iron. They stick to a magnet.'],['Steel food can',0,'Food cans are usually made of steel, so a magnet attracts them.'],
+['Piece of nickel',0,'Nickel is magnetic. The magnetic materials are iron, steel, nickel and cobalt.'],['Piece of cobalt',0,'Cobalt is one of the four magnetic materials.'],
+['Aluminium drink can',1,'Aluminium is a metal, but it is NOT magnetic!'],['Copper wire',1,'Copper is a metal, but a magnet does not attract it.'],
+['Gold ring',1,'Gold is a metal, but it is not magnetic.'],['Plastic ruler',1,'Plastic is not magnetic.'],
+['Wooden pencil',1,'Wood is not magnetic.'],['Glass marble',1,'Glass is not magnetic.'],['Rubber eraser',1,'Rubber is not magnetic.'],['Paper',1,'Paper is not magnetic.']]},
+{id:'materials',name:'What is it made of?',sub:'Metal, plastic, wood, glass, fabric or rubber?',bins:['Metal','Plastic','Wood','Glass','Fabric','Rubber'],items:[
+['Aluminium foil',0,'Metal can be pressed into thin sheets that can be folded.'],['Paper clip',0,'Metal is strong and can be bent into a shape that holds.'],
+['Lego brick',1,'Plastic is light, waterproof and can be moulded into shapes.'],['Drinking straw',1,'Plastic straws are light and waterproof.'],
+['Toothbrush handle',1,'Plastic is waterproof, so it is good for things that get wet.'],['Toothpick',2,'Wood comes from trees. It is hard and strong.'],
+['Ice-cream stick',2,'It is made of wood, which is strong and does not bend easily.'],['Window pane',3,'Glass lets light pass through, so we can see through it.'],
+['Mirror',3,'A mirror is glass with a shiny coating behind it.'],['Light bulb',3,'Glass lets the light through.'],
+['Towel',4,'Fabric is soft and can soak up water.'],['School uniform',4,'Fabric is soft and flexible, so it is good for clothes.'],
+['Curtain',4,'Fabric can block some light and is easy to fold.'],['Car tyre',5,'Rubber is strong and flexible, and it grips the road.'],
+['Eraser',5,'Rubber can rub away pencil marks.'],['Balloon',5,'Rubber can stretch a lot.']]},
+{id:'cycles',name:'Life cycle order',sub:'Tap the stages from first to last.',cycles:[
+['Butterfly',['Egg','Larva (caterpillar)','Pupa','Adult butterfly'],'A butterfly has 4 stages.'],
+['Mosquito',['Egg','Larva','Pupa','Adult mosquito'],'Mosquito larvae live in still water. That is why we remove stagnant water!'],
+['Cockroach',['Egg','Nymph','Adult cockroach'],'3 stages. The nymph looks like a small adult without wings.'],
+['Frog',['Egg','Tadpole','Froglet','Adult frog'],'A tadpole lives in water and breathes with gills.'],
+['Chicken',['Egg','Chick','Adult chicken'],'A chicken has 3 stages.'],
+['Bean plant',['Seed','Seedling','Young plant','Adult plant'],'The adult plant makes flowers, then fruits with new seeds.']]}];
+let S=null;
+function sciMenuView(){
+  $('#sciMenu').hidden=false;$('#sciPlay').hidden=true;$('#sciEnd').hidden=true;
+  const best=load('sciBest',{});
+  $('#modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m.id}"><b>${m.name}</b><span>${m.sub}${best[m.id]!=null?' · Best: '+best[m.id]+'%':''}</span></button>`).join('');
+}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;const m=MODES.find(x=>x.id===b.dataset.m);
+  S={m,i:0,score:0,list:m.cycles?shuffle(m.cycles):shuffle(m.items).slice(0,10)};beep(660);
+  $('#sciMenu').hidden=true;$('#sciEnd').hidden=true;$('#sciPlay').hidden=false;$('#sciTitle').textContent=m.name;sciRound()});
+$('#sciQuit').addEventListener('click',()=>sciMenuView());
+$('#sciNext').addEventListener('click',()=>{S.i++;S.i>=S.list.length?sciFinish():sciRound()});
+function sciRound(){
+  const n=S.list.length;$('#sciProg').textContent=`${S.i+1} of ${n}`;$('#sciFill').style.width=(S.i/n*100)+'%';$('#sciNext').hidden=true;
+  if(S.m.cycles)return cycleRound();
+  const [name]=S.list[S.i];
+  $('#sciBoard').innerHTML=`<div class="item"><span class="big">${esc(name)}</span></div><div class="bins">${S.m.bins.map((b,i)=>`<button class="bin" data-b="${i}">${b}</button>`).join('')}</div><p class="why" id="why" aria-live="polite"></p>`;
+  $('#sciBoard .bins').addEventListener('click',e=>{const b=e.target.closest('.bin');if(!b||!$('#sciNext').hidden)return;
+    const [,ans,why]=S.list[S.i],pick=+b.dataset.b,ok=pick===ans;
+    document.querySelectorAll('.bin').forEach(x=>{x.disabled=true;if(+x.dataset.b===ans)x.classList.add('right')});
+    if(ok){S.score++;beep(880)}else{b.classList.add('wrong');beep(200,.25)}
+    $('#why').innerHTML=`<b style="color:var(${ok?'--good':'--bad'})">${ok?'Yes!':'Not quite: it is '+S.m.bins[ans]+'.'}</b> ${esc(why)}`;
+    $('#sciNext').hidden=false;$('#sciNext').focus()});
+}
+function cycleRound(){
+  const [name,stages,why]=S.list[S.i];let step=0,miss=0;
+  $('#sciBoard').innerHTML=`<div class="item"><span class="big">${esc(name)}</span></div><div class="seq" id="seq">${stages.map((_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="bins" id="opts">${shuffle(stages).map(s=>`<button class="bin" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div><p class="why" id="why" aria-live="polite"></p>`;
+  $('#opts').addEventListener('click',e=>{const b=e.target.closest('.bin');if(!b||b.disabled)return;
+    if(b.dataset.s===stages[step]){const slot=$('#seq').children[step];slot.textContent=stages[step];slot.classList.add('done');b.disabled=true;b.classList.add('right');step++;beep(880);
+      if(step===stages.length){if(!miss)S.score++;$('#why').innerHTML=`<b style="color:var(--good)">${miss?'Done!':'Perfect!'}</b> ${esc(why)}`;$('#sciNext').hidden=false;$('#sciNext').focus()}}
+    else{miss++;beep(200,.25);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#why').innerHTML=`<b style="color:var(--bad)">Try again!</b> What comes after ${step?esc(stages[step-1]):'the start'}?`}});
+}
+function sciFinish(){
+  const n=S.list.length,pct=Math.round(S.score/n*100),best=load('sciBest',{});if(best[S.m.id]==null||pct>best[S.m.id]){best[S.m.id]=pct;save('sciBest',best)}
+  addHist({g:'Science',m:S.m.name,r:pct===100?'Perfect!':pct>=70?'Well done':'Keep practising',s:S.m.cycles?`${S.score} of ${n} perfect`:`${S.score} of ${n} right`});
+  $('#sciPlay').hidden=true;const e=$('#sciEnd');e.hidden=false;const st=Math.round(pct/20);
+  e.innerHTML=`<div class="stars">${'★'.repeat(st)}${'☆'.repeat(5-st)}</div><div class="big">${S.score} of ${n}</div><p>${pct===100?'Perfect score!':pct>=70?'Great job! Try again to get them all.':'Good try! Read the reasons and play again.'}</p><div class="row" style="justify-content:center"><button class="btn" id="sciAgain">Play again</button><button class="btn alt" id="sciMore">Other games</button></div>`;
+  const id=S.m.id;$('#sciAgain').addEventListener('click',()=>{sciMenuView();document.querySelector(`.mode[data-m="${id}"]`).click()});$('#sciMore').addEventListener('click',sciMenuView);
+}
+
+/* ---------- Times Tables Learn ---------- */
+const FACTS=[];for(let a=2;a<=9;a++)for(let b=a;b<=9;b++)FACTS.push({id:a+'x'+b,a,b,lvl:a>=6?2:1});
+const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const GAP={1:0,2:1,3:4};
+let LN=load('learn',null);if(!LN||!LN.facts)LN={facts:{},checked:false,level:1,days:[]};
+const fs=id=>LN.facts[id]||(LN.facts[id]={box:0,due:0,up:-1});
+const saveLn=()=>save('learn',LN);
+const known=list=>list.filter(f=>fs(f.id).box===3).length;
+function bridge(a,b){const p=a*b;
+  if(a===2)return `Double ${b} is ${p}.`;
+  if(a===3)return `Double ${b} is ${2*b}. Add one more ${b}: ${2*b} + ${b} = ${p}.`;
+  if(a===4)return `Double ${b} is ${2*b}. Double again: ${p}.`;
+  if(a===5)return `${b} × 10 = ${b*10}. Half of that is ${p}.`;
+  if(a===6)return `5 × ${b} = ${5*b}. Add one more ${b}: ${5*b} + ${b} = ${p}.`;
+  if(a===7&&b===7)return 'A square! Seven sevens are forty-nine: 49.';
+  if(a===7&&b===8)return 'Count 5, 6, 7, 8: 56 = 7 × 8.';
+  if(a===8&&b===8)return 'Double 8 three times: 16, 32, 64.';
+  return `10 × ${a} = ${10*a}. Take away one ${a}: ${10*a} − ${a} = ${p}.`}
+let LS=null;
+function streak(){const d=new Set(LN.days);let t=day();if(!d.has(t))t--;let n=0;while(d.has(t)){n++;t--}return n}
+function lnHomeView(){
+  LS=null;$('#lnHome').hidden=false;$('#lnPlay').hidden=true;$('#lnEnd').hidden=true;
+  let g='<div class="h"></div>'+[2,3,4,5,6,7,8,9].map(n=>`<div class="h">${n}</div>`).join('');
+  for(let a=2;a<=9;a++){g+=`<div class="h">${a}</div>`;for(let b=2;b<=9;b++){const f=fs(Math.min(a,b)+'x'+Math.max(a,b));g+=`<div class="b${f.box}" title="${a} × ${b} = ${a*b}">${a*b}</div>`}}
+  $('#lnGrid').innerHTML=g;
+  const l1=FACTS.filter(f=>f.lvl===1),k=known(FACTS);
+  if(!LN.checked){$('#lnMsg').textContent='First, a quick check of all 36 facts from 2 × 2 to 9 × 9. No timer, just do your best! You can stop and carry on later.';$('#lnGo').textContent=FACTS.some(f=>fs(f.id).chk)?'Carry on with the check':'Start the check'}
+  else{$('#lnMsg').textContent=`You know ${k} of 36 facts.`+(LN.level===1?` Learn all the 2s to 5s (${known(l1)} of ${l1.length} so far) to unlock 6 to 9.`:' 6 to 9 are unlocked!');$('#lnGo').textContent="Start today's practice"}
+  const s=streak();$('#lnStreak').textContent=LN.days.length?`Practised on ${LN.days.length} day${LN.days.length>1?'s':''}${s>1?`, ${s} days in a row!`:''}`:'';
+  $('#lnRecheck').hidden=!LN.checked;$('#lnUnlock').hidden=!LN.checked||LN.level===2;
+  $('#lnRecheck').textContent='Redo the check';$('#lnRecheck').dataset.sure='';
+}
+function markDay(){const t=day();if(!LN.days.includes(t))LN.days.push(t)}
+function makeQ(f,intro){const p=f.a*f.b;
+  if(!intro&&LS.mode!=='check'&&fs(f.id).box>=2&&Math.random()<.3){const d=Math.random()<.5?f.a:f.b;return{f,div:true,d,text:`${p} ÷ ${d}`,ans:p/d}}
+  const sw=Math.random()<.5;return{f,text:sw?`${f.b} × ${f.a}`:`${f.a} × ${f.b}`,ans:p,intro}}
+function lnStart(){
+  const t=day();markDay();
+  if(!LN.checked){LS={mode:'check',queue:shuffle(FACTS.filter(f=>!fs(f.id).chk)).map(f=>({f})),i:0,right:0,wrong:0,moved:0,rep:{}}}
+  else{
+    const avail=FACTS.filter(f=>f.lvl<=LN.level),learning=avail.filter(f=>fs(f.id).box===1),intro=[];
+    for(const f of avail){if(learning.length+intro.length>=3)break;if(fs(f.id).box===0)intro.push(f)}
+    intro.forEach(f=>{const s=fs(f.id);s.box=1;s.due=t});
+    const rest=[];
+    learning.forEach(f=>rest.push({f},{f}));intro.forEach(f=>rest.push({f},{f}));
+    avail.filter(f=>fs(f.id).box===2&&fs(f.id).due<=t).forEach(f=>rest.push({f}));
+    shuffle(avail.filter(f=>fs(f.id).box===3&&fs(f.id).due<=t)).slice(0,4).forEach(f=>rest.push({f}));
+    const r=shuffle(rest),q=[];intro.forEach(f=>{q.push({f,intro:true});q.push(...r.splice(0,3))});q.push(...r);
+    LS={mode:q.length?'learn':'extra',queue:q.length?q.slice(0,20):shuffle(avail).slice(0,10).map(f=>({f})),i:0,right:0,wrong:0,moved:0,rep:{}};
+  }
+  saveLn();beep(660);
+  $('#lnHome').hidden=true;$('#lnEnd').hidden=true;$('#lnPlay').hidden=false;
+  $('#lnTitle').textContent={check:'Quick check',learn:"Today's practice",extra:'Bonus practice'}[LS.mode];
+  $('#lnDunno').hidden=LS.mode!=='check';$('#lnHelp').hidden=LS.mode==='check';lnRender();
+}
+function lnRender(){
+  const it=LS.queue[LS.i];LS.q=makeQ(it.f,it.intro);LS.input='';LS.hinted=!!it.intro;LS.lock=false;LS.t0=Date.now();
+  const {a,b}=it.f;
+  $('#lnIntro').innerHTML=it.intro?`<div class="intro">${fs(it.f.id).chk?"Let's learn this one":'New fact!'}<b>${a} × ${b} = ${a*b}</b>${bridge(a,b)} Now type the answer.</div>`:'';
+  $('#lnQ').textContent=LS.q.text;$('#lnAns').textContent='';$('#lnFb').textContent='';$('#lnFb').className='fb';$('#lnHint').textContent='';
+  $('#lnProg').textContent=`${LS.i+1} of ${LS.queue.length}`;$('#lnFill').style.width=(LS.i/LS.queue.length*100)+'%';
+}
+makePad($('#lnPad'),k=>lnKey(k));
+function lnKey(k){
+  if(!LS||LS.lock)return;
+  if(k==='Del')LS.input=LS.input.slice(0,-1);else if(k==='OK'){if(LS.input)lnAnswer(false);return}else if(LS.input.length<2)LS.input+=k;
+  $('#lnAns').textContent=LS.input;
+}
+$('#lnHelp').addEventListener('click',()=>{if(!LS||LS.lock)return;LS.hinted=true;const q=LS.q;$('#lnHint').textContent=q.div?`Think: ${q.d} × ? = ${q.f.a*q.f.b}`:bridge(q.f.a,q.f.b)});
+$('#lnDunno').addEventListener('click',()=>{if(LS&&!LS.lock)lnAnswer(true)});
+function lnAnswer(dunno){
+  LS.lock=true;const q=LS.q,f=q.f,s=fs(f.id),t=day(),ms=Date.now()-LS.t0,ok=!dunno&&+LS.input===q.ans,fast=ms<=(q.div?5000:4000)&&!LS.hinted;
+  const fb=$('#lnFb');let wait=800;
+  if(LS.mode==='check'){
+    s.chk=true;if(ok&&fast){s.box=3;s.due=t+GAP[3];s.up=t;LS.right++}else{s.box=0;if(!ok)LS.wrong++;else LS.right++}
+    fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?(fast?'Quick!':'Right!'):`It's ${q.ans}. We'll learn it together.`;if(!ok)wait=1500;
+  }else if(ok){
+    LS.right++;
+    if(fast&&s.up!==t){const old=s.box;s.box=Math.min(3,s.box+1);s.up=t;s.due=t+(old===3?10:GAP[s.box]);if(s.box>old)LS.moved++;fb.textContent='Quick! ★'}
+    else{if(s.box>=2)s.due=t+1;fb.textContent=fast?'Correct!':'Correct! Next time, try to answer without counting.'}
+    fb.className='fb good';beep(880);
+  }else{
+    LS.wrong++;s.box=1;s.due=t;s.up=t;beep(200,.25);
+    const m=load('missed',{}),key2=`${f.a} × ${f.b}`;m[key2]=(m[key2]||0)+1;save('missed',m);
+    fb.className='fb bad';fb.textContent=`It's ${q.ans}.`;$('#lnHint').textContent=q.div?`Because ${q.d} × ${q.ans} = ${f.a*f.b}.`:bridge(f.a,f.b);wait=2800;
+    if((LS.rep[f.id]||0)<2){LS.rep[f.id]=(LS.rep[f.id]||0)+1;LS.queue.splice(Math.min(LS.i+4,LS.queue.length),0,{f})}
+  }
+  saveLn();
+  setTimeout(()=>{if(!LS)return;LS.i++;LS.i>=LS.queue.length?lnFinish(false):lnRender()},wait);
+}
+$('#lnQuit').addEventListener('click',()=>{if(LS&&LS.i>0)lnFinish(true);else lnHomeView()});
+function lnFinish(quit){
+  let unlocked=false;
+  if(LS.mode==='check'&&!quit)LN.checked=true;
+  if(LN.checked&&LN.level===1&&FACTS.filter(f=>f.lvl===1).every(f=>fs(f.id).box===3)){LN.level=2;unlocked=true}
+  saveLn();
+  addHist({g:'Times tables',m:{check:'Learn: quick check',learn:'Learn: practice',extra:'Learn: bonus'}[LS.mode],r:unlocked?'Unlocked 6 to 9!':quit?'Stopped early':LS.mode==='check'?`Knows ${known(FACTS)} of 36`:`${LS.moved} facts moved up`,s:`${LS.right} right, ${LS.wrong} wrong`});
+  $('#lnPlay').hidden=true;const e=$('#lnEnd');e.hidden=false;
+  let big,msg;
+  if(LS.mode==='check'&&!quit){big='Check done!';msg=`You already know ${known(FACTS)} of 36 facts. Now let's learn the rest, 3 at a time.`}
+  else if(quit){big='Good work!';msg='Your progress is saved. Carry on next time.'}
+  else{big=unlocked?'6 to 9 unlocked!':`${LS.right} right!`;msg=(LS.moved?`${LS.moved} fact${LS.moved>1?'s':''} moved up today. `:'')+(unlocked?'You know all the 2s to 5s. Amazing!':'See you tomorrow for more.')}
+  e.innerHTML=`<div class="big">${big}</div><p>${msg}</p><div class="row" style="justify-content:center"><button class="btn" id="lnMore">${LS.mode==='check'&&!quit?'Start learning':'Practise more'}</button><button class="btn alt" id="lnBack">My times tables</button></div>`;
+  $('#lnMore').addEventListener('click',lnStart);$('#lnBack').addEventListener('click',lnHomeView);if(unlocked)beep(1046,.4);
+  LS=null;
+}
+$('#lnGo').addEventListener('click',lnStart);
+$('#lnUnlock').addEventListener('click',()=>{LN.level=2;saveLn();lnHomeView()});
+$('#lnRecheck').addEventListener('click',e=>{const c=e.currentTarget;if(!c.dataset.sure){c.dataset.sure='1';c.textContent='Tap again to redo the check';return}
+  FACTS.forEach(f=>{fs(f.id).chk=false});LN.checked=false;saveLn();lnHomeView()});
+
+/* ---------- Scores ---------- */
+function renderHist(){
+  const m=Object.entries(load('missed',{})).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  $('#tricky').innerHTML=m.length?m.map(([f,c])=>`<span>${esc(f)} = ${f.split(' × ').reduce((a,b)=>a*b,1)} <small>(missed ${c})</small></span>`).join(''):'<p class="note">None yet. Play Times Tables Rush!</p>';
+  const h=load('history',[]);
+  $('#histBody').innerHTML=h.length?`<table class="stack"><thead><tr><th>When</th><th>Game</th><th>Played</th><th>Result</th><th>Score</th></tr></thead><tbody>${h.slice(0,40).map(r=>`<tr><td>${new Date(r.t).toLocaleString('en-SG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</td><td>${esc(r.g)}</td><td>${esc(r.m)}</td><td>${esc(r.r)}</td><td>${esc(r.s)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No games yet. Your scores will appear here.</p>';
+  const c=$('#clear');c.textContent='Clear all scores';c.dataset.sure='';
+}
+$('#clear').addEventListener('click',e=>{const c=e.currentTarget;if(!c.dataset.sure){c.dataset.sure='1';c.textContent='Tap again to clear everything';return}
+  ['history','missed','ttBest','sciBest'].forEach(k=>{try{localStorage.removeItem('p3arcade.'+k)}catch(x){}});renderHist()});
+
+renderHome();
+}
+</script>
+</body>
+</html>

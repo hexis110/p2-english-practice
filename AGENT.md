@@ -5,6 +5,7 @@ You run once a week. Your job: mark any new results, update `progress.md`, and, 
 ## Repo map
 
 - `index.html`: the app. It loads `tests/index.json`, then the file named in `latest`. **Do not edit the app** unless the parent asks.
+- `arcade/index.html`: a separate P3 games app (times tables and Science). Not part of the weekly job: leave it alone unless the parent asks.
 - `tests/test-NNN.json`: one file per test. Copy the structure of `tests/test-001.json` exactly.
 - `tests/index.json`: `{"latest": "test-NNN.json", "tests": [{file, id, title, created}, ...]}`
 - `results/issue-<N>.md`: your marking of each results issue for the parent. Its existence means that issue is done.
